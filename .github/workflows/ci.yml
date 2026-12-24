@@ -17,4 +17,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python validation/planted_errors.py
       - run: pytest -q
-      - run: python src/guards/publish_guard.py --root . --scan-file README.md --scan-file paper/PAPER_DRAFT_001.md --scan-file site/index.html --scan-file site/app.js --scan-file site/linter.html
+      - run: python src/guards/publish_guard.py --root . --scan-file README.md --scan-file docs/POLICY_BRIEF.md --scan-file paper/PAPER_DRAFT_001.md --scan-file site/index.html --scan-file site/app.js --scan-file site/linter.html

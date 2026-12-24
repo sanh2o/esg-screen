@@ -60,12 +60,21 @@ def test_site_observatory_csp_strict_and_s6_clean(tmp_path: Path) -> None:
         assert det_id in js
     _node_check(js, tmp_path, "app.js")
 
+    for tab_id in ("brief", "cases", "methodology", "data", "linter"):
+        assert f'data-tab="{tab_id}"' in idx
+        assert f'id="panel-{tab_id}"' in idx
+
     assert scan_text_s2(data_raw, "site/data/g2_summary.json") == []
     data = json.loads(data_raw)
     flat_keys = set(re.findall(r'"([a-zA-Z0-9_]+)"\s*:', data_raw))
     assert not (flat_keys & S1_FORBIDDEN_KEYS)
     assert "doc_key" not in flat_keys
     assert "entity_name" not in flat_keys
+    assert "source_url" not in flat_keys
+    assert "file_sha256" not in flat_keys
+    assert "IN_NSE_BRSR:" not in data_raw
+    assert len(data.get("serious_cases", [])) >= 12
+    assert "alarm_summary" in data
     for tier_row in data["h1_overall"]:
         if tier_row["n"] < 200:
             assert tier_row["rate"] is None

@@ -1,4 +1,191 @@
 {
+  "alarm_summary": {
+    "assurance_serious_compare": [
+      {
+        "denom_type": "FY25\u201326 filing",
+        "label": "Hard Physical / Mass-Balance Violations",
+        "metric": "hard_physical_mass",
+        "rows": [
+          {
+            "assurance_tier": "none",
+            "ci_high": 0.2995,
+            "ci_low": 0.2329,
+            "comparator": "reasonable",
+            "k": 178,
+            "n": 672,
+            "rate": 0.2649,
+            "s6_status": "OK_N_GE_200"
+          },
+          {
+            "assurance_tier": "reasonable",
+            "ci_high": 0.26,
+            "ci_low": 0.1713,
+            "comparator": "none",
+            "k": 69,
+            "n": 325,
+            "rate": 0.2123,
+            "s6_status": "OK_N_GE_200"
+          }
+        ]
+      },
+      {
+        "denom_type": "FY25\u201326 filing",
+        "label": "Uniform Multi-Table Denominator / Scale Error",
+        "metric": "uniform_denom_scale",
+        "rows": [
+          {
+            "assurance_tier": "none",
+            "ci_high": 0.2282,
+            "ci_low": 0.1682,
+            "comparator": "reasonable",
+            "k": 132,
+            "n": 672,
+            "rate": 0.1964,
+            "s6_status": "OK_N_GE_200"
+          },
+          {
+            "assurance_tier": "reasonable",
+            "ci_high": 0.299,
+            "ci_low": 0.2053,
+            "comparator": "none",
+            "k": 81,
+            "n": 325,
+            "rate": 0.2492,
+            "s6_status": "OK_N_GE_200"
+          }
+        ]
+      },
+      {
+        "denom_type": "FY25\u201326 filing",
+        "label": "Any Non-PPP Single-Filing Alarm",
+        "metric": "combined_serious_single",
+        "rows": [
+          {
+            "assurance_tier": "none",
+            "ci_high": 0.5599,
+            "ci_low": 0.4845,
+            "comparator": "reasonable",
+            "k": 351,
+            "n": 672,
+            "rate": 0.5223,
+            "s6_status": "OK_N_GE_200"
+          },
+          {
+            "assurance_tier": "reasonable",
+            "ci_high": 0.6696,
+            "ci_low": 0.5646,
+            "comparator": "none",
+            "k": 201,
+            "n": 325,
+            "rate": 0.6185,
+            "s6_status": "OK_N_GE_200"
+          }
+        ]
+      },
+      {
+        "denom_type": "Matched FY24\u201325 pair",
+        "label": "Extreme YoY Restatement (\u226510\u00d7 / \u22640.1\u00d7 / from 0)",
+        "metric": "yoy_drift_extreme_10x",
+        "rows": [
+          {
+            "assurance_tier": "none",
+            "ci_high": 0.1761,
+            "ci_low": 0.1198,
+            "comparator": "reasonable",
+            "k": 88,
+            "n": 604,
+            "rate": 0.1457,
+            "s6_status": "OK_N_GE_200"
+          },
+          {
+            "assurance_tier": "reasonable",
+            "ci_high": 0.1535,
+            "ci_low": 0.0826,
+            "comparator": "none",
+            "k": 35,
+            "n": 309,
+            "rate": 0.1133,
+            "s6_status": "OK_N_GE_200"
+          }
+        ]
+      }
+    ],
+    "clean": {
+      "ci_high": 0.2431,
+      "ci_low": 0.1972,
+      "k": 273,
+      "n": 1245,
+      "rate": 0.2193,
+      "s6_status": "OK_N_GE_200"
+    },
+    "combined_serious_single": {
+      "ci_high": 0.5935,
+      "ci_low": 0.5386,
+      "k": 705,
+      "n": 1245,
+      "rate": 0.5663,
+      "s6_status": "OK_N_GE_200"
+    },
+    "hard_physical_mass": {
+      "ci_high": 0.2713,
+      "ci_low": 0.2234,
+      "k": 307,
+      "n": 1245,
+      "rate": 0.2466,
+      "s6_status": "OK_N_GE_200",
+      "sub": {
+        "ghg_energy_physics": 172,
+        "water_waste_mass": 165
+      }
+    },
+    "n_cy": 1245,
+    "n_pairs": 1150,
+    "ppp_only_quirks": {
+      "ci_high": 0.2381,
+      "ci_low": 0.1926,
+      "k": 267,
+      "n": 1245,
+      "rate": 0.2145,
+      "s6_status": "OK_N_GE_200"
+    },
+    "severe_ratio_denom": {
+      "ci_high": 0.4404,
+      "ci_low": 0.3858,
+      "k": 514,
+      "n": 1245,
+      "rate": 0.4129,
+      "s6_status": "OK_N_GE_200",
+      "sub": {
+        "alt_denom": 159,
+        "pow10": 115,
+        "uniform_denom": 274
+      }
+    },
+    "yoy_drift_any_5pct": {
+      "ci_high": 0.389,
+      "ci_low": 0.3336,
+      "k": 415,
+      "n": 1150,
+      "rate": 0.3609,
+      "s6_status": "OK_N_GE_200"
+    },
+    "yoy_drift_extreme_10x": {
+      "ci_high": 0.1465,
+      "ci_low": 0.1081,
+      "k": 145,
+      "n": 1150,
+      "rate": 0.1261,
+      "s6_status": "OK_N_GE_200"
+    },
+    "yoy_drift_material_20pct": {
+      "ci_high": 0.3387,
+      "ci_low": 0.2852,
+      "k": 358,
+      "n": 1150,
+      "rate": 0.3113,
+      "s6_status": "OK_N_GE_200"
+    }
+  },
   "boundary_stratified": [
     {
       "alt_turnover_denom": {
@@ -934,5 +1121,247 @@
   "prereg_tag": "prereg-v1",
   "run_id": "g2_full_001",
   "s9_status": "PENDING",
-  "schema_version": "1.0"
+  "schema_version": "1.1",
+  "serious_cases": [
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "standalone",
+      "case_id": "CASE-EF-01",
+      "category": "ghg_physics",
+      "category_label": "GHG\u2013Energy Physics",
+      "could_be_wrong_if": "A small denominator of fuel combustion alongside very large industrial process emissions (e.g., clinker calcination, chemical feedstocks, or fugitive refrigerants) can legitimately push the ratio above 2.5 tCO2e/GJ. However, extreme ratios (>1,000 tCO2e/GJ) rarely occur from process emissions alone.",
+      "detector_id": "T1-GHG-PHYSICS",
+      "formula_note": "(S1 + S2) / Non-renewable energy \u2248 198k tCO2e/GJ vs. physical band 0.002\u20132.5 tCO2e/GJ",
+      "gravity_why": "Standard combustion and grid electricity yield roughly 0.05\u20130.25 tCO2e per GJ. An implied factor orders of magnitude above 2.5 tCO2e/GJ typically indicates a unit mismatch (e.g., energy entered in TJ or MWh instead of GJ, or emissions entered in kg instead of tonnes), rendering absolute emissions and energy totals mutually incompatible for automated investors.",
+      "magnitude_label": "~198k tCO2e/GJ",
+      "rule_code": "GHG_ENERGY_EF_IMPOSSIBLE",
+      "severity": "high",
+      "summary_metric": "~3.32B tCO2e vs. ~16.8k GJ"
+    },
+    {
+      "assurance_tier": "none",
+      "boundary": "standalone",
+      "case_id": "CASE-EF-02",
+      "category": "ghg_physics",
+      "category_label": "GHG\u2013Energy Physics",
+      "could_be_wrong_if": "A small denominator of fuel combustion alongside very large industrial process emissions (e.g., clinker calcination, chemical feedstocks, or fugitive refrigerants) can legitimately push the ratio above 2.5 tCO2e/GJ. However, extreme ratios (>1,000 tCO2e/GJ) rarely occur from process emissions alone.",
+      "detector_id": "T1-GHG-PHYSICS",
+      "formula_note": "(S1 + S2) / Non-renewable energy \u2248 3.16k tCO2e/GJ vs. physical band 0.002\u20132.5 tCO2e/GJ",
+      "gravity_why": "Standard combustion and grid electricity yield roughly 0.05\u20130.25 tCO2e per GJ. An implied factor orders of magnitude above 2.5 tCO2e/GJ typically indicates a unit mismatch (e.g., energy entered in TJ or MWh instead of GJ, or emissions entered in kg instead of tonnes), rendering absolute emissions and energy totals mutually incompatible for automated investors.",
+      "magnitude_label": "~3.16k tCO2e/GJ",
+      "rule_code": "GHG_ENERGY_EF_IMPOSSIBLE",
+      "severity": "high",
+      "summary_metric": "~1.85M tCO2e vs. ~584 GJ"
+    },
+    {
+      "assurance_tier": "none",
+      "boundary": "standalone",
+      "case_id": "CASE-EF-03",
+      "category": "ghg_physics",
+      "category_label": "GHG\u2013Energy Physics",
+      "could_be_wrong_if": "If a firm purchases near-zero-emission nuclear/hydro electricity tagged under a non-renewable bucket, implied intensity can drop below 0.002 tCO2e/GJ \u2014 though rarely down to 10\u207b\u2077 tCO2e/GJ unless paired with a unit-scale error.",
+      "detector_id": "T1-GHG-PHYSICS",
+      "formula_note": "(S1 + S2) / Non-renewable energy \u2248 1.81e-10 tCO2e/GJ (expected 0.002\u20132.5 tCO2e/GJ)",
+      "gravity_why": "Even the cleanest grid power or natural gas produces ~0.05 tCO2e/GJ. An implied factor near 10\u207b\u2077 tCO2e/GJ is a textbook signature of energy entered in Joules or MJ while tagged as GJ (a 1,000\u00d7\u20131,000,000\u00d7 scale error), which would massively distort national or sector-level energy aggregation.",
+      "magnitude_label": "~1.81e-10 tCO2e/GJ",
+      "rule_code": "GHG_ENERGY_EF_IMPOSSIBLE",
+      "severity": "high",
+      "summary_metric": "~3.14k tCO2e vs. ~17.3T GJ"
+    },
+    {
+      "assurance_tier": "none",
+      "boundary": "standalone",
+      "case_id": "CASE-EF-04",
+      "category": "ghg_physics",
+      "category_label": "GHG\u2013Energy Physics",
+      "could_be_wrong_if": "If a firm purchases near-zero-emission nuclear/hydro electricity tagged under a non-renewable bucket, implied intensity can drop below 0.002 tCO2e/GJ \u2014 though rarely down to 10\u207b\u2077 tCO2e/GJ unless paired with a unit-scale error.",
+      "detector_id": "T1-GHG-PHYSICS",
+      "formula_note": "(S1 + S2) / Non-renewable energy \u2248 1.69e-10 tCO2e/GJ (expected 0.002\u20132.5 tCO2e/GJ)",
+      "gravity_why": "Even the cleanest grid power or natural gas produces ~0.05 tCO2e/GJ. An implied factor near 10\u207b\u2077 tCO2e/GJ is a textbook signature of energy entered in Joules or MJ while tagged as GJ (a 1,000\u00d7\u20131,000,000\u00d7 scale error), which would massively distort national or sector-level energy aggregation.",
+      "magnitude_label": "~1.69e-10 tCO2e/GJ",
+      "rule_code": "GHG_ENERGY_EF_IMPOSSIBLE",
+      "severity": "high",
+      "summary_metric": "~184 tCO2e vs. ~1.09T GJ"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "standalone",
+      "case_id": "CASE-MB-01",
+      "category": "mass_balance",
+      "category_label": "Mass Balance",
+      "could_be_wrong_if": "A facility drawing down a legacy waste stockpile (e.g., historic fly ash, slag, or tailings ponds) can legitimately recover or dispose of more tonnes than it generated in the current year. BRSR XBRL tags do not yet separate legacy stock drawdowns cleanly.",
+      "detector_id": "T1-WASTE-MASS",
+      "formula_note": "Recovered (~4.77M t) + Disposed (~12.7M t) > Generated (~14.5M t)",
+      "gravity_why": "Under basic conservation of mass within a single year, waste recovered plus waste disposed should not exceed waste generated. A multi-million-tonne surplus either double-counts material across recycling/disposal rows or breaks the link between reported waste generation and end-of-life tracking.",
+      "magnitude_label": "+2.92M t (+20.1%)",
+      "rule_code": "WASTE_MASS_BALANCE_VIOLATION",
+      "severity": "high",
+      "summary_metric": "~17.5M t handled vs. ~14.5M t generated"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "consolidated",
+      "case_id": "CASE-MB-02",
+      "category": "mass_balance",
+      "category_label": "Mass Balance",
+      "could_be_wrong_if": "A facility drawing down a legacy waste stockpile (e.g., historic fly ash, slag, or tailings ponds) can legitimately recover or dispose of more tonnes than it generated in the current year. BRSR XBRL tags do not yet separate legacy stock drawdowns cleanly.",
+      "detector_id": "T1-WASTE-MASS",
+      "formula_note": "Recovered (~18.9M t) + Disposed (~24.6 t) > Generated (~16.8M t)",
+      "gravity_why": "Under basic conservation of mass within a single year, waste recovered plus waste disposed should not exceed waste generated. A multi-million-tonne surplus either double-counts material across recycling/disposal rows or breaks the link between reported waste generation and end-of-life tracking.",
+      "magnitude_label": "+2.1M t (+12.5%)",
+      "rule_code": "WASTE_MASS_BALANCE_VIOLATION",
+      "severity": "high",
+      "summary_metric": "~18.9M t handled vs. ~16.8M t generated"
+    },
+    {
+      "assurance_tier": "mixed",
+      "boundary": "consolidated",
+      "case_id": "CASE-MB-03",
+      "category": "mass_balance",
+      "category_label": "Mass Balance",
+      "could_be_wrong_if": "A plant that captures un-metered rainwater, uses third-party recycled greywater, or draws down on-site reservoir storage without including that volume in the withdrawal subtotal can report consumption above metered withdrawal.",
+      "detector_id": "T1-WATER-MASS",
+      "formula_note": "Total water consumption (~239M kL) exceeds total water withdrawal (~233M kL)",
+      "gravity_why": "Under standard water-accounting definitions (GRI 303 / SEBI BRSR), consumption = withdrawal minus discharge. Reporting consumption higher than withdrawal signals either a swapped field, an omitted withdrawal source, or unit inconsistency \u2014 skewing water-stress benchmarks for downstream users.",
+      "magnitude_label": "+6.18M kL (+2.65%)",
+      "rule_code": "WATER_CONSUMPTION_EXCEEDS_WITHDRAWAL",
+      "severity": "high",
+      "summary_metric": "~239M kL consumed vs. ~233M kL withdrawn"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "consolidated",
+      "case_id": "CASE-MB-04",
+      "category": "mass_balance",
+      "category_label": "Mass Balance",
+      "could_be_wrong_if": "A plant that captures un-metered rainwater, uses third-party recycled greywater, or draws down on-site reservoir storage without including that volume in the withdrawal subtotal can report consumption above metered withdrawal.",
+      "detector_id": "T1-WATER-MASS",
+      "formula_note": "Total water consumption (~11.6M kL) exceeds total water withdrawal (~7.15M kL)",
+      "gravity_why": "Under standard water-accounting definitions (GRI 303 / SEBI BRSR), consumption = withdrawal minus discharge. Reporting consumption higher than withdrawal signals either a swapped field, an omitted withdrawal source, or unit inconsistency \u2014 skewing water-stress benchmarks for downstream users.",
+      "magnitude_label": "+4.41M kL (+61.7%)",
+      "rule_code": "WATER_CONSUMPTION_EXCEEDS_WITHDRAWAL",
+      "severity": "high",
+      "summary_metric": "~11.6M kL consumed vs. ~7.15M kL withdrawn"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "consolidated",
+      "case_id": "CASE-DEN-01",
+      "category": "denom_scale",
+      "category_label": "Scale / Denominator",
+      "could_be_wrong_if": "For ALT_TURNOVER_DENOMINATOR specifically, companies sometimes legitimately compute intensity using total income (including other income), revenue from a specific operating boundary, or consolidated vs. standalone turnover while tagging the opposite revenue tag in Turnover. Power-of-10 errors (10\u2075\u00d7, 10\u2077\u00d7, 10\u207b\u2077\u00d7) are almost always pure unit/scale mismatches.",
+      "detector_id": "T1-DENOM-SCALE",
+      "formula_note": "Reported intensity \u00f7 (Physical total \u00f7 XBRL Turnover) \u2248 10M\u00d7 across 5 BRSR tables",
+      "gravity_why": "Intensity ratios across multiple tables are uniformly ~10\u2077\u00d7 above total \u00f7 turnover \u2014 the classic signature of reporting intensity per Crore of INR while tagging the turnover fact in full INR. Because investors and ESG data vendors ingest intensity ratios programmatically, a silent 10\u2075\u00d7\u201310\u2077\u00d7 or ~2\u00d7 shift distorts cross-company comparability.",
+      "magnitude_label": "Crores vs. INR (10\u2077\u00d7)",
+      "rule_code": "CRORES_VS_INR_1E7",
+      "severity": "high",
+      "summary_metric": "5 tables uniformly off by ~10M\u00d7"
+    },
+    {
+      "assurance_tier": "limited",
+      "boundary": "standalone",
+      "case_id": "CASE-DEN-02",
+      "category": "denom_scale",
+      "category_label": "Scale / Denominator",
+      "could_be_wrong_if": "For ALT_TURNOVER_DENOMINATOR specifically, companies sometimes legitimately compute intensity using total income (including other income), revenue from a specific operating boundary, or consolidated vs. standalone turnover while tagging the opposite revenue tag in Turnover. Power-of-10 errors (10\u2075\u00d7, 10\u2077\u00d7, 10\u207b\u2077\u00d7) are almost always pure unit/scale mismatches.",
+      "detector_id": "T1-DENOM-SCALE",
+      "formula_note": "Reported intensity \u00f7 (Physical total \u00f7 XBRL Turnover) \u2248 1e-7\u00d7 across 5 BRSR tables",
+      "gravity_why": "Intensity ratios across multiple tables are uniformly ~10\u207b\u2077\u00d7 below total \u00f7 turnover \u2014 typically when the denominator uses Crore units in one place and raw INR in another. Because investors and ESG data vendors ingest intensity ratios programmatically, a silent 10\u2075\u00d7\u201310\u2077\u00d7 or ~2\u00d7 shift distorts cross-company comparability.",
+      "magnitude_label": "Turnover in Crores (10\u207b\u2077\u00d7)",
+      "rule_code": "TURNOVER_IN_CRORES_1E-7",
+      "severity": "high",
+      "summary_metric": "5 tables uniformly off by ~1e-7\u00d7"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "standalone",
+      "case_id": "CASE-DEN-03",
+      "category": "denom_scale",
+      "category_label": "Scale / Denominator",
+      "could_be_wrong_if": "For ALT_TURNOVER_DENOMINATOR specifically, companies sometimes legitimately compute intensity using total income (including other income), revenue from a specific operating boundary, or consolidated vs. standalone turnover while tagging the opposite revenue tag in Turnover. Power-of-10 errors (10\u2075\u00d7, 10\u2077\u00d7, 10\u207b\u2077\u00d7) are almost always pure unit/scale mismatches.",
+      "detector_id": "T1-DENOM-SCALE",
+      "formula_note": "Reported intensity \u00f7 (Physical total \u00f7 XBRL Turnover) \u2248 100k\u00d7 across 5 BRSR tables",
+      "gravity_why": "Intensity ratios across multiple tables are uniformly ~10\u2075\u00d7 above total \u00f7 turnover \u2014 matching the exact Lakhs-to-INR conversion factor (100,000\u00d7). Because investors and ESG data vendors ingest intensity ratios programmatically, a silent 10\u2075\u00d7\u201310\u2077\u00d7 or ~2\u00d7 shift distorts cross-company comparability.",
+      "magnitude_label": "Lakhs vs. INR (10\u2075\u00d7)",
+      "rule_code": "LAKHS_VS_INR_1E5",
+      "severity": "high",
+      "summary_metric": "5 tables uniformly off by ~100k\u00d7"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "consolidated",
+      "case_id": "CASE-DEN-04",
+      "category": "denom_scale",
+      "category_label": "Scale / Denominator",
+      "could_be_wrong_if": "For ALT_TURNOVER_DENOMINATOR specifically, companies sometimes legitimately compute intensity using total income (including other income), revenue from a specific operating boundary, or consolidated vs. standalone turnover while tagging the opposite revenue tag in Turnover. Power-of-10 errors (10\u2075\u00d7, 10\u2077\u00d7, 10\u207b\u2077\u00d7) are almost always pure unit/scale mismatches.",
+      "detector_id": "T1-DENOM-SCALE",
+      "formula_note": "Reported intensity \u00f7 (Physical total \u00f7 XBRL Turnover) \u2248 1.75\u00d7 across 5 BRSR tables",
+      "gravity_why": "Intensity ratios across multiple tables disagree with total \u00f7 reported turnover by the exact same non-power-of-10 multiplier \u2014 indicating a different revenue figure was pasted into the intensity calculator than in the XBRL Turnover tag. Because investors and ESG data vendors ingest intensity ratios programmatically, a silent 10\u2075\u00d7\u201310\u2077\u00d7 or ~2\u00d7 shift distorts cross-company comparability.",
+      "magnitude_label": "Alternative Denominator",
+      "rule_code": "ALT_TURNOVER_DENOMINATOR",
+      "severity": "medium",
+      "summary_metric": "5 tables uniformly off by ~1.75\u00d7"
+    },
+    {
+      "assurance_tier": "unknown",
+      "boundary": "standalone",
+      "case_id": "CASE-DRIFT-01",
+      "category": "vintage_drift",
+      "category_label": "Cross-Year Drift",
+      "could_be_wrong_if": "A legitimate restatement (for example, correcting a prior-year unit error discovered during assurance onboarding, expanding the boundary to cover a newly consolidated subsidiary, or updating emission factors) explains the change. Our detector flags the magnitude of the unflagged gap \u2014 not whether the restatement itself was improper.",
+      "detector_id": "T1-VINTAGE-DRIFT",
+      "formula_note": "FY25\u201326 filing's prior-year column (DPYMain) vs. original FY24\u201325 filing's current-year column (DCYMain) for Energy",
+      "gravity_why": "The same historical year (FY2024\u201325) changed by an order of magnitude or more between the original filing and the next year's comparative column. Without structured restatement flags in XBRL, automated time-series charts either report spurious decarbonization breakthroughs or break multi-year trend baselines.",
+      "magnitude_label": "~1B\u00d7 shift",
+      "rule_code": "SILENT_RESTATEMENT",
+      "severity": "high",
+      "summary_metric": "Energy: ~1.36k \u2192 ~1.36T GJ"
+    },
+    {
+      "assurance_tier": "none",
+      "boundary": "standalone",
+      "case_id": "CASE-DRIFT-02",
+      "category": "vintage_drift",
+      "category_label": "Cross-Year Drift",
+      "could_be_wrong_if": "A legitimate restatement (for example, correcting a prior-year unit error discovered during assurance onboarding, expanding the boundary to cover a newly consolidated subsidiary, or updating emission factors) explains the change. Our detector flags the magnitude of the unflagged gap \u2014 not whether the restatement itself was improper.",
+      "detector_id": "T1-VINTAGE-DRIFT",
+      "formula_note": "FY25\u201326 filing's prior-year column (DPYMain) vs. original FY24\u201325 filing's current-year column (DCYMain) for Water consumption",
+      "gravity_why": "The same historical year (FY2024\u201325) changed by an order of magnitude or more between the original filing and the next year's comparative column. Without structured restatement flags in XBRL, automated time-series charts either report spurious decarbonization breakthroughs or break multi-year trend baselines.",
+      "magnitude_label": "~1.00e-07\u00d7 shift",
+      "rule_code": "SILENT_RESTATEMENT",
+      "severity": "high",
+      "summary_metric": "Water consumption: ~1.79T \u2192 ~179k kL"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "standalone",
+      "case_id": "CASE-DRIFT-03",
+      "category": "vintage_drift",
+      "category_label": "Cross-Year Drift",
+      "could_be_wrong_if": "A legitimate restatement (for example, correcting a prior-year unit error discovered during assurance onboarding, expanding the boundary to cover a newly consolidated subsidiary, or updating emission factors) explains the change. Our detector flags the magnitude of the unflagged gap \u2014 not whether the restatement itself was improper.",
+      "detector_id": "T1-VINTAGE-DRIFT",
+      "formula_note": "FY25\u201326 filing's prior-year column (DPYMain) vs. original FY24\u201325 filing's current-year column (DCYMain) for Scope 2 GHG",
+      "gravity_why": "The same historical year (FY2024\u201325) changed by an order of magnitude or more between the original filing and the next year's comparative column. Without structured restatement flags in XBRL, automated time-series charts either report spurious decarbonization breakthroughs or break multi-year trend baselines.",
+      "magnitude_label": "~1.02e-06\u00d7 shift",
+      "rule_code": "SILENT_RESTATEMENT",
+      "severity": "high",
+      "summary_metric": "Scope 2 GHG: ~245k \u2192 ~0.25 tCO2e"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "boundary": "standalone",
+      "case_id": "CASE-DRIFT-04",
+      "category": "vintage_drift",
+      "category_label": "Cross-Year Drift",
+      "could_be_wrong_if": "A legitimate restatement (for example, correcting a prior-year unit error discovered during assurance onboarding, expanding the boundary to cover a newly consolidated subsidiary, or updating emission factors) explains the change. Our detector flags the magnitude of the unflagged gap \u2014 not whether the restatement itself was improper.",
+      "detector_id": "T1-VINTAGE-DRIFT",
+      "formula_note": "FY25\u201326 filing's prior-year column (DPYMain) vs. original FY24\u201325 filing's current-year column (DCYMain) for Waste generated",
+      "gravity_why": "The same historical year (FY2024\u201325) changed by an order of magnitude or more between the original filing and the next year's comparative column. Without structured restatement flags in XBRL, automated time-series charts either report spurious decarbonization breakthroughs or break multi-year trend baselines.",
+      "magnitude_label": "~9.99e-04\u00d7 shift",
+      "rule_code": "SILENT_RESTATEMENT",
+      "severity": "high",
+      "summary_metric": "Waste generated: ~4.87k \u2192 ~4.86 t"
+    }
+  ]
 }

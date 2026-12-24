@@ -12,174 +12,416 @@
   <div class="wrap">
     <div class="topbar sans">
       <a class="back-link" href="https://sanh2o.github.io/">&larr; sanh2o</a>
-      <nav class="anchor-nav" aria-label="Sections">
-        <a href="#brief">60s Brief</a>
-        <a href="#h1">H1 Assurance</a>
-        <a href="#h2">H2 Scale &amp; PPP</a>
-        <a href="#h3">H3 Restatements</a>
-        <a href="#comparators">Comparators</a>
-        <a href="#linter">Local Linter</a>
-      </nav>
+      <span class="muted mono" id="headerRunMeta">g2_full_001 · prereg-v1</span>
     </div>
     <div class="eyebrow sans">Tier 1 · Aggregate-Only Public Observatory · Frozen Pre-Registration prereg-v1</div>
     <h1>ESG-Screen: Deterministic XBRL Integrity Observatory</h1>
-    <p class="sub">Zero-LLM forensic screen of India's FY2024–26 SEBI BRSR XBRL universe (<code>n = 2,395</code> filings) paired with a zero-upload, browser-local pre-filing linter (<code>v0.2.0</code>).</p>
+    <p class="sub">Zero-LLM forensic screen of India's FY2024–26 SEBI BRSR XBRL universe (<code>n = 2,395</code> filings) paired with anonymized case evidence, step-by-step methodology &amp; error caveats, and a zero-upload browser-local pre-filing linter (<code>v0.2.0</code>).</p>
     <div class="pill-row sans">
       <span class="pill pass">7 Detectors · 210/210 TP, 0/210 FP</span>
       <span class="pill">S1–S9 Guards Enforced (n &ge; 200 CIs)</span>
       <span class="pill warn">Aggregate-Only · Zero Named Entities (S9)</span>
       <span class="pill pass">Zero-Upload Browser Linter</span>
     </div>
+    <div class="tablist" role="tablist" aria-label="Observatory Sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-brief" aria-selected="true" aria-controls="panel-brief" data-tab="brief">Policy Brief</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-cases" aria-selected="false" aria-controls="panel-cases" data-tab="cases">Most Serious Cases</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-methodology" aria-selected="false" aria-controls="panel-methodology" data-tab="methodology">How It Works &amp; Where We Can Be Wrong</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-data" aria-selected="false" aria-controls="panel-data" data-tab="data">H1–H3 Data &amp; Tables</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-linter" aria-selected="false" aria-controls="panel-linter" data-tab="linter">Local XBRL Linter</button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="panel" id="brief">
-    <h2>60-Second Brief</h2>
-    <p class="muted sans" id="briefMeta">Loading aggregate snapshot from <code>./data/g2_summary.json</code>…</p>
-    <div class="kpis sans" id="kpiStrip"></div>
-    <div class="callout sans">
-      <strong>Core scientific principle:</strong> <em>"No signal is also a result."</em> Every figure measures checkable arithmetic, conservation-of-mass, physical-bound, unit-scale, or cross-year comparison consistency inside publicly filed machine-readable XBRL documents. Zero intent attribution, zero company rankings, zero auditor rankings.
-    </div>
-  </section>
-
-  <section class="panel sans" id="h1">
-    <h2>H1 — Assurance Tier, Turnover Quartile &amp; Reporting Boundary</h2>
-    <p class="muted">Enforces S6: Wilson 95% confidence intervals and rates are shown <strong>only</strong> where group <code>n &ge; 200</code> (alphabetical default sort); smaller tiers display raw counts only.</p>
-    <h3>Overall Assurance Tiers (FY2025–26)</h3>
-    <div class="table-wrap" id="h1OverallWrap"></div>
-
-    <h3>Per-Rule Comparison (S6-Eligible Tiers: <code>none</code> vs. <code>reasonable</code>)</h3>
-    <div class="table-wrap" id="h1RuleWrap"></div>
-
-    <div class="grid-2">
-      <div>
-        <h3>Stratified by CY Turnover Quartile</h3>
-        <div class="table-wrap" id="h1QuartileWrap"></div>
+  <!-- TAB 1: POLICY BRIEF -->
+  <div class="tabpanel" id="panel-brief" role="tabpanel" aria-labelledby="tab-btn-brief">
+    <section class="panel" id="brief">
+      <h2>Executive Policy Brief — Clerical Quirks vs. Real Alarm Bells</h2>
+      <p class="muted sans" id="briefMeta">Loading aggregate snapshot from <code>./data/g2_summary.json</code>…</p>
+      <div class="kpis sans" id="kpiStrip"></div>
+      <div class="callout sans">
+        <strong>Bottom line for policymakers:</strong> Roughly <strong>1 in 5 filings (21.9%)</strong> passed every single-filing check cleanly, and another <strong>1 in 5 (21.4%)</strong> had only purchasing-power-parity (PPP) ratio quirks. The remaining <strong>56.6% (705 of 1,245)</strong> triggered at least one substantive single-filing alarm — including <strong>24.7% (307 filings)</strong> with hard physical or mass-balance impossibilities and <strong>12.6% (145 of 1,150 paired filings)</strong> with an unflagged year-on-year revision of <strong>10&times; or more</strong>. Zero intent is attributed: this is an engineering gap in pre-filing portal validation, not proof of intentional wrongdoing.
       </div>
-      <div>
-        <h3>Half &times; Assurance Cross-Tab</h3>
-        <div class="table-wrap" id="h1HalfWrap"></div>
+      <div class="cta-row sans">
+        <button type="button" class="link-btn" data-jump="cases">Inspect 16 Anonymized Serious Cases &rarr;</button>
+        <button type="button" class="link-btn secondary" data-jump="methodology">How It Works &amp; Where We Can Be Wrong</button>
+        <button type="button" class="link-btn secondary" data-jump="linter">Try Zero-Upload Linter</button>
       </div>
-    </div>
+    </section>
 
-    <h3>Stratified by Reporting Boundary (<code>consolidated</code> vs. <code>standalone</code>)</h3>
-    <div class="table-wrap" id="boundaryWrap"></div>
+    <section class="panel sans">
+      <h2>What Counts as Clerical Noise vs. a Real Alarm Bell?</h2>
+      <p class="muted">Not every flagged filing deserves the same regulatory attention. The table below separates clean filings and PPP-only glitches from physically impossible figures, severe unit/scale breaks, and extreme cross-year revisions.</p>
+      <div class="table-wrap" id="alarmBreakdownWrap"></div>
+    </section>
 
-    <div class="callout warn">
-      <strong>Confounding caveat:</strong> SEBI rolls out BRSR Core reasonable assurance sequentially by market capitalization (largest firms first), which also have more complex consolidated subsidiaries and Scope 3 boundaries. Observational rates are therefore <em>not</em> causal estimates of assurance effect — the actionable finding is that XBRL submission schemas currently lack automated deterministic pre-filing validation across all tiers.
-    </div>
-  </section>
-
-  <section class="panel sans" id="h2">
-    <h2>H2 — Unit/Scale Root Causes &amp; Energy PPP/INR Distribution</h2>
-    <div class="grid-2">
-      <div>
-        <h3><code>T1-DENOM-SCALE</code> Uniform Multi-Table Root Causes</h3>
-        <p class="muted" id="h2DenomSub"></p>
-        <div id="denomBars"></div>
+    <section class="panel sans">
+      <h2>Does External Assurance Catch the Serious Alarms? (S6: <code>n &ge; 200</code>)</h2>
+      <p class="muted">Comparison restricted to S6-eligible tiers with Wilson 95% confidence intervals (<code>none</code> vs. <code>reasonable</code>). Note: SEBI mandates reasonable assurance sequentially by market capitalization (largest companies first), so these are <strong>observational rates, not causal estimates</strong> of assurance quality.</p>
+      <div class="table-wrap" id="assuranceSeriousWrap"></div>
+      <div class="callout warn">
+        <strong>Key takeaway:</strong> Even among filings with <em>reasonable</em> assurance, roughly <strong>1 in 5 (21.2%)</strong> still carried a hard physical/mass-balance contradiction and <strong>1 in 4 (24.9%)</strong> had a uniform multi-table denominator/scale mismatch. Automated submission-portal math checks are needed alongside — not instead of — human assurance.
       </div>
-      <div>
-        <h3>Energy PPP/INR Ratio Distribution (Expected <code>15–30</code>)</h3>
-        <p class="muted" id="h2PppSub"></p>
-        <div id="pppBars"></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="panel sans" id="h3">
-    <h2>H3 — Silent Cross-Year Restatements &amp; Full Rule Counts</h2>
-    <div class="grid-2">
-      <div>
-        <h3><code>T1-VINTAGE-DRIFT</code> by Metric (FY24–25 CY vs FY25–26 PY &gt; 5%)</h3>
-        <p class="muted" id="h3Sub"></p>
-        <div id="driftBars"></div>
-      </div>
-      <div>
-        <h3>All <code>g2_full_001</code> Rule Findings</h3>
-        <div class="table-wrap" id="allRulesWrap"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel sans" id="comparators">
-    <h2>Cross-Jurisdiction Comparators &amp; Frozen Detector Versions</h2>
-    <div class="grid-2">
-      <div class="table-wrap" id="compWrap"></div>
-      <div class="table-wrap" id="verWrap"></div>
-    </div>
-  </section>
-
-  <section class="panel sans" id="linter">
-    <h2>Zero-Upload Browser-Local XBRL Linter (<code>esg-lint v0.2.0</code>)</h2>
-    <p class="muted"><strong>100% browser-local:</strong> Files are parsed inside your browser via <code>DOMParser</code>; zero bytes are uploaded. Standalone offline copy: <code>site/linter.html</code>.</p>
-    <div class="grid-2">
-      <label class="drop" id="cyDrop">
-        <strong>1. Current-Year BRSR XBRL (<code>.xml</code>)</strong>
-        <span>Required for custom file check.</span>
-        <input type="file" id="cyFile" accept=".xml,text/xml,application/xml">
-      </label>
-      <label class="drop" id="pyDrop">
-        <strong>2. Prior-Year BRSR XBRL (<code>.xml</code>, optional)</strong>
-        <span>Enables <code>T1-VINTAGE-DRIFT</code> comparison.</span>
-        <input type="file" id="pyFile" accept=".xml,text/xml,application/xml">
-      </label>
-    </div>
-    <div class="actions">
-      <button id="runBtn" disabled>Run 7 Deterministic Checks</button>
-      <button class="secondary" id="demoCleanBtn">Load Clean Sample</button>
-      <button class="secondary" id="demoErrBtn">Load Planted-Error Sample</button>
-      <button class="secondary" id="dlBtn" disabled>Download JSON Report</button>
-      <span id="statusTxt" class="mono muted"></span>
-    </div>
-
-    <div id="resultsPanel" class="hidden">
-      <div class="kpis" id="lintKpis"></div>
-      <div id="diagBox" class="callout high hidden"></div>
-      <div id="cleanBox" class="callout pass hidden">PASS — 0 deterministic inconsistencies detected across all active checks.</div>
-      <div id="findingsControls" class="hidden">
-        <div class="filters">
-          <label>Severity:
-            <select id="sevFilter">
-              <option value="">All</option>
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
-              <option value="low">Low</option>
-            </select>
-          </label>
-          <label>Detector:
-            <select id="detFilter">
-              <option value="">All</option>
-              <option value="T1-DENOM-SCALE">T1-DENOM-SCALE</option>
-              <option value="T1-ENERGY-ARITH">T1-ENERGY-ARITH</option>
-              <option value="T1-WATER-MASS">T1-WATER-MASS</option>
-              <option value="T1-WASTE-MASS">T1-WASTE-MASS</option>
-              <option value="T1-GHG-PHYSICS">T1-GHG-PHYSICS</option>
-              <option value="T1-SCALE-UNIT">T1-SCALE-UNIT</option>
-              <option value="T1-VINTAGE-DRIFT">T1-VINTAGE-DRIFT</option>
-            </select>
-          </label>
-          <span id="filteredCount" class="mono muted"></span>
+    <section class="panel sans">
+      <h2>Two-Point Fix for Regulators &amp; Stock Exchange Portals</h2>
+      <div class="grid-2">
+        <div class="fix-box">
+          <h4>1. Pre-Submission Deterministic Gate</h4>
+          <p>Run the 7 deterministic arithmetic, mass-balance, emission-factor, unit-scale, and denominator rules <strong>before</strong> accepting an XBRL upload. Warn or block physically impossible totals (e.g., waste handled far above waste generated, <code>10&#8311;&times;</code> Crore/INR mismatches, or implied emission factors off by orders of magnitude) and give filers a zero-upload checker right on the portal.</p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Severity</th>
-                <th>Detector</th>
-                <th>Rule</th>
-                <th>Context</th>
-                <th>Tag</th>
-                <th>Reported vs Expected</th>
-                <th>Evidence</th>
-              </tr>
-            </thead>
-            <tbody id="findingsBody"></tbody>
-          </table>
+        <div class="fix-box">
+          <h4>2. Explicit Restatement &amp; Stockpile Flags</h4>
+          <p>Add two structured taxonomy fields: (a) a mandatory reason code whenever a prior-year comparative fact shifts by more than <code>5%</code> against the previous year's filing (separating legitimate error corrections from silent overwrites), and (b) explicit tags for legacy waste stockpile drawdowns and rainwater/recycled water inputs so legitimate operations stop triggering false mass-balance alarms.</p>
         </div>
       </div>
+    </section>
+  </div>
+
+  <!-- TAB 2: MOST SERIOUS CASES -->
+  <div class="tabpanel hidden" id="panel-cases" role="tabpanel" aria-labelledby="tab-btn-cases">
+    <section class="panel sans">
+      <h2>Most Serious Anonymized Cases (<code>n = 16</code> Representative Examples)</h2>
+      <div class="callout warn">
+        <strong>Anonymization &amp; Legal Gate (<code>S9 Status: PENDING</code>):</strong> Every card below reflects a real FY2025–26 filing (or matched FY2024–25 pair) from <code>g2_full_001</code>, strictly anonymized as <code>CASE-*</code>. Zero company names, zero ticker symbols, zero filing IDs, zero URLs, and zero file hashes are included. All raw physical values are rounded to <strong>3 significant figures</strong>.
+      </div>
+      <div class="filters">
+        <label>Category:
+          <select id="caseCatFilter">
+            <option value="">All Categories (16)</option>
+            <option value="ghg_physics">GHG–Energy Physics (4)</option>
+            <option value="mass_balance">Mass Balance — Waste &amp; Water (4)</option>
+            <option value="denom_scale">Scale / Denominator (4)</option>
+            <option value="vintage_drift">Cross-Year Drift (4)</option>
+          </select>
+        </label>
+        <label>Assurance Tier:
+          <select id="caseTierFilter">
+            <option value="">All Tiers</option>
+            <option value="reasonable">reasonable</option>
+            <option value="limited">limited</option>
+            <option value="mixed">mixed</option>
+            <option value="none">none</option>
+            <option value="unknown">unknown</option>
+          </select>
+        </label>
+        <span id="caseCountTxt" class="mono muted"></span>
+      </div>
+      <div class="cases-grid" id="casesGrid"></div>
+    </section>
+  </div>
+
+  <!-- TAB 3: HOW IT WORKS & WHERE WE CAN BE WRONG -->
+  <div class="tabpanel hidden" id="panel-methodology" role="tabpanel" aria-labelledby="tab-btn-methodology">
+    <section class="panel sans">
+      <h2>Part A — How the Mistakes Were Found (5-Step Deterministic Walkthrough)</h2>
+      <p class="muted">Zero language models, zero black-box scoring, zero subjective judgment. Every flag comes from elementary physics, arithmetic, or cross-year comparison executed on publicly filed machine-readable XBRL documents.</p>
+      <ol class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Download &amp; Verify Official Machine-Readable XBRL</h4>
+            <p class="muted">We fetched India's FY2024–25 and FY2025–26 SEBI BRSR XBRL filings directly from NSE's public corporate filings endpoint (<code>2,395</code> parsed filings: <code>1,245/1,248</code> FY25–26 + <code>1,150</code> matched FY24–25 prior filings). Only 2 were blocked and 1 had malformed XML.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Respect SEBI's Real Taxonomy Units (Critical Discovery)</h4>
+            <p class="muted">Before trusting any physics rule, we inspected raw XML tags directly. Crucially, in SEBI's BRSR XBRL taxonomy, the unit label <code>Non-SI:MtCO2e</code> actually denotes <strong>metric tonnes CO2e (<code>tCO2e</code>)</strong> — not megatonnes. We also mapped the exact populated tags (<code>OtherNonHazardousWasteGenerated</code> and <code>WaterWithdrawalBy*</code>) to eliminate false mismatches.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Freeze Rules &amp; Prove Zero False Positives on Synthetic Tests (<code>prereg-v1</code>)</h4>
+            <p class="muted">All 7 detectors and thresholds were frozen under git tag <code>prereg-v1</code> <em>before</em> running the full baseline. On our synthetic planted-error benchmark (<code>validation/planted_errors.py</code>), every detector scored <strong>30/30 true positives and 0/30 false positives</strong> (<code>210/210 TP, 0/210 FP</code> overall).</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div>
+            <h4>Run 7 Deterministic Checks Across Every Filing &amp; Matched Pair</h4>
+            <p class="muted">Each check tests a single falsifiable identity (see summary table below). No company ranking, auditor ranking, or composite "ESG score" is ever computed.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div>
+            <h4>Apply Automated Safeguards (<code>S1–S9</code>) &amp; Stratify</h4>
+            <p class="muted">Before publishing any summary, automated guard <code>publish_guard.py</code> enforces zero intent language (S2), zero person/company rankings (S1), minimum group size <code>n &ge; 200</code> with Wilson 95% confidence intervals (S6), full provenance (S7), and anonymous-only cases while legal review <code>S9</code> remains pending.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3>The 7 Deterministic Detectors</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Detector</th>
+              <th>What It Checks</th>
+              <th>Plain-English Worked Example</th>
+              <th>Tolerance / Trigger</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">T1-ENERGY-ARITH</td>
+              <td>Renewable + Non-renewable sum, sub-sources, intensity vs. turnover, negative energy</td>
+              <td><code>13,000 GJ + 60,000 GJ</code> must equal total energy <code>73,000 GJ</code>.</td>
+              <td><code>&gt;2%</code> sum diff; <code>&gt;5%</code> intensity diff</td>
+            </tr>
+            <tr>
+              <td class="mono">T1-WATER-MASS</td>
+              <td>Withdrawal sub-sums, consumption &amp; discharge &le; withdrawal, intensity</td>
+              <td>Cannot consume <code>11.6M kL</code> from only <code>7.15M kL</code> withdrawn (without outside source).</td>
+              <td><code>&gt;2%</code> above withdrawal (&gt;1 kL)</td>
+            </tr>
+            <tr>
+              <td class="mono">T1-WASTE-MASS</td>
+              <td>Category sums, recovered + disposed &le; generated, intensity</td>
+              <td>If <code>14.5M t</code> generated, handling <code>17.5M t</code> violates single-year mass balance.</td>
+              <td><code>&gt;5%</code> above generated (&gt;1 t)</td>
+            </tr>
+            <tr>
+              <td class="mono">T1-GHG-PHYSICS</td>
+              <td>S1+S2 / S3 intensity, implied EF (tCO2e/GJ), PPP/INR multiplier</td>
+              <td>Combustion/grid gives ~<code>0.05–0.25 tCO2e/GJ</code>; <code>198,000</code> or <code>1.8e-10</code> breaks physics.</td>
+              <td>EF outside <code>[0.002, 2.5]</code>; PPP outside <code>[10, 40]</code></td>
+            </tr>
+            <tr>
+              <td class="mono">T1-SCALE-UNIT</td>
+              <td><code>xbrli:pure</code> fraction vs. % mixing, shares &gt; 100.5%, renewable &gt; total</td>
+              <td>Mixing <code>0.35</code> (35% as decimal) and <code>92</code> (92% as percent) in the same filing.</td>
+              <td>Share <code>&gt;100.5%</code>; mixed units</td>
+            </tr>
+            <tr>
+              <td class="mono">T1-DENOM-SCALE</td>
+              <td>Uniform multi-table intensity mismatch vs. XBRL Turnover</td>
+              <td>If 5 tables are all off by <code>10&#8311;&times;</code>, the root cause is Crores vs. INR — one bug, 5 tables.</td>
+              <td><code>&ge;2</code> tables off by same ratio (<code>&le;5%</code> spread)</td>
+            </tr>
+            <tr>
+              <td class="mono">T1-VINTAGE-DRIFT</td>
+              <td>FY25–26 filing's prior-year column vs. original FY24–25 filing's CY column</td>
+              <td>Same year (FY24–25) reported as <code>~1.36k GJ</code> last year and <code>~1.36T GJ</code> this year.</td>
+              <td><code>&gt;5%</code> shift (<code>high</code> if <code>&ge;10&times;</code> / <code>&le;0.1&times;</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4-Rung Gravity Ladder</h3>
+      <div class="ladder">
+        <div class="rung r1">
+          <div class="r-title">Rung 1 · Clean (21.9%)</div>
+          <p><code>273 / 1,245</code> filings passed all single-filing deterministic checks cleanly. <em>Does not prove underlying measurements are accurate — only internally consistent.</em></p>
+        </div>
+        <div class="rung r2">
+          <div class="r-title">Rung 2 · Clerical / PPP Only (21.4%)</div>
+          <p><code>267 / 1,245</code> filings tripped only PPP conversion ratio checks — real formatting noise, but low risk to physical environmental totals.</p>
+        </div>
+        <div class="rung r3">
+          <div class="r-title">Rung 3 · Unit / Scale &amp; Alt Denom (41.3%)*</div>
+          <p><code>514 / 1,245</code> filings have severe ratio/denominator mismatches (incl. <code>274</code> uniform multi-table errors). Breaks automated cross-company comparisons.</p>
+        </div>
+        <div class="rung r4">
+          <div class="r-title">Rung 4 · Hard Physics &amp; Extreme Drift</div>
+          <p><code>307 / 1,245</code> (<code>24.7%</code>) violate basic GHG physics or water/waste mass balance; <code>145 / 1,150</code> pairs (<code>12.6%</code>) shifted <code>&ge;10&times;</code> year-on-year.</p>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:0.45rem;">*Rungs 3 and 4 overlap: a single filing can have both a denominator/scale error and a hard physical/mass-balance violation.</p>
+    </section>
+
+    <section class="panel sans">
+      <h2>Part B — 7 Scenarios Where Our Assessment Itself Can Be Wrong</h2>
+      <p class="muted">Honest error analysis matters as much as detection. Below are the exact operational or taxonomy scenarios where a flagged finding — or a clean pass — should <em>not</em> be over-interpreted.</p>
+      <div class="grid-2">
+        <div class="caveat-card">
+          <h4>1. Legacy Waste Stockpile Drawdowns</h4>
+          <p>A mining, power, or cement plant that clears historic fly ash, slag, or tailings ponds can legitimately recover or dispose of <strong>more waste than it generated in the current year</strong>. Our detector flags <code>rec + disp &gt; generated</code> because XBRL lacks a separate "prior-year stock withdrawn" line item.</p>
+        </div>
+        <div class="caveat-card">
+          <h4>2. Un-Metered Rainwater or Recycled Greywater</h4>
+          <p>Facilities using harvested rainwater, third-party treated sewage/greywater, or on-site reservoir drawdowns may report water consumption higher than metered withdrawal. That triggers <code>WATER_CONSUMPTION_EXCEEDS_WITHDRAWAL</code> even though the water physically existed on site.</p>
+        </div>
+        <div class="caveat-card">
+          <h4>3. Process-Heavy Industrial Emissions</h4>
+          <p>Our GHG–energy physics band (<code>0.002–2.5 tCO2e/GJ</code>) assumes most emissions derive from fuel combustion or purchased electricity. Cement calcination, ammonia/chemical feedstocks, or fugitive refrigerant leaks can push genuine emissions above <code>2.5 tCO2e/GJ</code> relative to reported non-renewable fuel GJ — though rarely above <code>1,000 tCO2e/GJ</code>.</p>
+        </div>
+        <div class="caveat-card">
+          <h4>4. Legitimate Error Corrections &amp; Restatements</h4>
+          <p><code>T1-VINTAGE-DRIFT</code> flags <em>any</em> unflagged gap <code>&gt;5%</code> between last year's filing and this year's comparative column. In fact, some of the largest <code>10&#8311;&times;</code> shifts are <strong>positive events</strong>: a company or its assurer discovered and corrected a prior-year unit error or expanded its subsidiary boundary. The gap is real, but it may reflect improvement rather than deterioration.</p>
+        </div>
+        <div class="caveat-card">
+          <h4>5. Revenue Definition Differences (<code>ALT_TURNOVER_DENOMINATOR</code>)</h4>
+          <p>When multiple intensity tables disagree with XBRL <code>Turnover</code> by a non-power-of-10 factor (such as <code>1.75&times;</code> or <code>1.94&times;</code>), the filer may have divided by <em>Total Income</em> (incl. other income), <em>gross sales</em>, or <em>consolidated</em> revenue while tagging <em>standalone</em> revenue in <code>Turnover</code>. Unlike <code>10&#8309;&times;</code> / <code>10&#8311;&times;</code> errors, this is a boundary/definition choice rather than a unit typo.</p>
+        </div>
+        <div class="caveat-card">
+          <h4>6. XBRL <code>decimals</code> Attribute &amp; Parser Edge Cases</h4>
+          <p>Although we read exact numeric text nodes and preserve XML line numbers, filings using unusual inline scaling conventions, footnote-qualified values, or unparsed custom extension tags can occasionally confuse ratio comparisons. That is why the browser/CLI linter prints exact XML line numbers and raw strings for human spot-checking.</p>
+        </div>
+        <div class="caveat-card">
+          <h4>7. False Negatives — What <code>NO_SIGNAL</code> (21.9%) Does NOT Prove</h4>
+          <p>Passing all 7 checks only proves <strong>internal arithmetic consistency</strong>. A filing with plausible, perfectly rounded estimates — or placeholder numbers copied identically across years that obey basic ratios — will still score <code>NO_SIGNAL</code>. Internal consistency is a necessary minimum bar, never a guarantee of ground-truth accuracy.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 4: H1-H3 DATA & TABLES -->
+  <div class="tabpanel hidden" id="panel-data" role="tabpanel" aria-labelledby="tab-btn-data">
+    <div class="subnav-inline sans" aria-label="Data sections">
+      <a href="#h1">H1 Assurance &amp; Boundary</a>
+      <a href="#h2">H2 Scale &amp; PPP</a>
+      <a href="#h3">H3 Restatements &amp; Rules</a>
+      <a href="#comparators">Comparators &amp; Versions</a>
     </div>
-  </section>
+
+    <section class="panel sans" id="h1">
+      <h2>H1 — Assurance Tier, Turnover Quartile &amp; Reporting Boundary</h2>
+      <p class="muted">Enforces S6: Wilson 95% confidence intervals and rates are shown <strong>only</strong> where group <code>n &ge; 200</code> (alphabetical default sort); smaller tiers display raw counts only. <em>Note: overall <code>h1_overall</code> includes matched cross-year drift signals; per-rule rows separate single-filing rules from <code>SILENT_RESTATEMENT</code>.</em></p>
+      <h3>Overall Assurance Tiers (FY2025–26, incl. Cross-Year Drift)</h3>
+      <div class="table-wrap" id="h1OverallWrap"></div>
+
+      <h3>Per-Rule Comparison (S6-Eligible Tiers: <code>none</code> vs. <code>reasonable</code>)</h3>
+      <div class="table-wrap" id="h1RuleWrap"></div>
+
+      <div class="grid-2">
+        <div>
+          <h3>Stratified by CY Turnover Quartile</h3>
+          <div class="table-wrap" id="h1QuartileWrap"></div>
+        </div>
+        <div>
+          <h3>Half &times; Assurance Cross-Tab</h3>
+          <div class="table-wrap" id="h1HalfWrap"></div>
+        </div>
+      </div>
+
+      <h3>Stratified by Reporting Boundary (<code>consolidated</code> vs. <code>standalone</code>)</h3>
+      <div class="table-wrap" id="boundaryWrap"></div>
+
+      <div class="callout warn">
+        <strong>Confounding caveat:</strong> SEBI rolls out BRSR Core reasonable assurance sequentially by market capitalization (largest firms first), which also have more complex consolidated subsidiaries and Scope 3 boundaries. Observational rates are therefore <em>not</em> causal estimates of assurance effect — the actionable finding is that XBRL submission schemas currently lack automated deterministic pre-filing validation across all tiers.
+      </div>
+    </section>
+
+    <section class="panel sans" id="h2">
+      <h2>H2 — Unit/Scale Root Causes &amp; Energy PPP/INR Distribution</h2>
+      <div class="grid-2">
+        <div>
+          <h3><code>T1-DENOM-SCALE</code> Uniform Multi-Table Root Causes</h3>
+          <p class="muted" id="h2DenomSub"></p>
+          <div id="denomBars"></div>
+        </div>
+        <div>
+          <h3>Energy PPP/INR Ratio Distribution (Expected <code>15–30</code>)</h3>
+          <p class="muted" id="h2PppSub"></p>
+          <div id="pppBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel sans" id="h3">
+      <h2>H3 — Silent Cross-Year Restatements &amp; Full Rule Counts</h2>
+      <div class="grid-2">
+        <div>
+          <h3><code>T1-VINTAGE-DRIFT</code> by Metric (FY24–25 CY vs FY25–26 PY &gt; 5%)</h3>
+          <p class="muted" id="h3Sub"></p>
+          <div id="driftBars"></div>
+        </div>
+        <div>
+          <h3>All <code>g2_full_001</code> Rule Findings</h3>
+          <div class="table-wrap" id="allRulesWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel sans" id="comparators">
+      <h2>Cross-Jurisdiction Comparators &amp; Frozen Detector Versions</h2>
+      <div class="grid-2">
+        <div class="table-wrap" id="compWrap"></div>
+        <div class="table-wrap" id="verWrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 5: LOCAL XBRL LINTER -->
+  <div class="tabpanel hidden" id="panel-linter" role="tabpanel" aria-labelledby="tab-btn-linter">
+    <section class="panel sans" id="linter">
+      <h2>Zero-Upload Browser-Local XBRL Linter (<code>esg-lint v0.2.0</code>)</h2>
+      <p class="muted"><strong>100% browser-local:</strong> Files are parsed inside your browser via <code>DOMParser</code>; zero bytes are uploaded. Standalone offline copy: <code>site/linter.html</code>.</p>
+      <div class="grid-2">
+        <label class="drop" id="cyDrop">
+          <strong>1. Current-Year BRSR XBRL (<code>.xml</code>)</strong>
+          <span>Required for custom file check.</span>
+          <input type="file" id="cyFile" accept=".xml,text/xml,application/xml">
+        </label>
+        <label class="drop" id="pyDrop">
+          <strong>2. Prior-Year BRSR XBRL (<code>.xml</code>, optional)</strong>
+          <span>Enables <code>T1-VINTAGE-DRIFT</code> comparison.</span>
+          <input type="file" id="pyFile" accept=".xml,text/xml,application/xml">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="runBtn" disabled>Run 7 Deterministic Checks</button>
+        <button class="secondary" id="demoCleanBtn">Load Clean Sample</button>
+        <button class="secondary" id="demoErrBtn">Load Planted-Error Sample</button>
+        <button class="secondary" id="dlBtn" disabled>Download JSON Report</button>
+        <span id="statusTxt" class="mono muted"></span>
+      </div>
+
+      <div id="resultsPanel" class="hidden">
+        <div class="kpis" id="lintKpis"></div>
+        <div id="diagBox" class="callout high hidden"></div>
+        <div id="cleanBox" class="callout pass hidden">PASS — 0 deterministic inconsistencies detected across all active checks.</div>
+        <div id="findingsControls" class="hidden">
+          <div class="filters">
+            <label>Severity:
+              <select id="sevFilter">
+                <option value="">All</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label>Detector:
+              <select id="detFilter">
+                <option value="">All</option>
+                <option value="T1-DENOM-SCALE">T1-DENOM-SCALE</option>
+                <option value="T1-ENERGY-ARITH">T1-ENERGY-ARITH</option>
+                <option value="T1-WATER-MASS">T1-WATER-MASS</option>
+                <option value="T1-WASTE-MASS">T1-WASTE-MASS</option>
+                <option value="T1-GHG-PHYSICS">T1-GHG-PHYSICS</option>
+                <option value="T1-SCALE-UNIT">T1-SCALE-UNIT</option>
+                <option value="T1-VINTAGE-DRIFT">T1-VINTAGE-DRIFT</option>
+              </select>
+            </label>
+            <span id="filteredCount" class="mono muted"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Detector</th>
+                  <th>Rule</th>
+                  <th>Context</th>
+                  <th>Tag</th>
+                  <th>Reported vs Expected</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="findingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <footer class="sans">

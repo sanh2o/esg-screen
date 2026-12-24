@@ -1,6 +1,9 @@
 # ESG-Screen & `esg-lint`
 
-**Live Observatory & Browser-Local Zero-Upload Linter:** https://sanh2o.github.io/esg-screen/
+**Live Observatory (5 Tabs) & Browser-Local Zero-Upload Linter:** https://sanh2o.github.io/esg-screen/
+**Executive Policy Brief (non-technical summary):** [`docs/POLICY_BRIEF.md`](docs/POLICY_BRIEF.md)
+**Anonymized Serious Cases (`S9 PENDING`):** https://sanh2o.github.io/esg-screen/#cases
+**Methodology & Where We Can Be Wrong:** https://sanh2o.github.io/esg-screen/#methodology
 
 A **zero-LLM, deterministic forensic integrity screen and pre-filing XBRL linter** for corporate sustainability disclosures — starting with India's entire FY2024–26 SEBI BRSR XBRL universe (`n = 2,395` filings screened under frozen pre-registration [`prereg-v1`](preregistration/PREREG_V1.md)).
 

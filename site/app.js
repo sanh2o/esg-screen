@@ -10,6 +10,9 @@ const DETECTOR_VERSIONS = {
   "T1-VINTAGE-DRIFT": "0.1.0"
 };
 
+const VALID_TABS = ["brief", "cases", "methodology", "data", "linter"];
+const LEGACY_DATA_ANCHORS = new Set(["h1", "h2", "h3", "comparators"]);
+
 const NON_FACT_TAGS = new Set([
   "xbrl", "schemaRef", "linkbaseRef", "roleRef", "arcroleRef", "context",
   "entity", "identifier", "segment", "scenario", "explicitMember", "typedMember",
@@ -17,6 +20,8 @@ const NON_FACT_TAGS = new Set([
   "divide", "unitNumerator", "unitDenominator", "footnoteLink", "footnote",
   "footnoteArc", "loc"
 ]);
+
+let cachedSummary = null;
 
 function esc(s) {
   return String(s === null || s === undefined ? "" : s)
@@ -53,22 +58,145 @@ function barListHtml(items, labelKey, valKey, clsFn) {
   }).join("");
 }
 
+// --- Tab navigation (accessible, hash deep-linkable, legacy anchor compatible) ---
+function activateTab(tabId, opts) {
+  const options = opts || {};
+  const target = VALID_TABS.includes(tabId) ? tabId : "brief";
+  VALID_TABS.forEach(t => {
+    const btn = document.getElementById("tab-btn-" + t);
+    const pnl = document.getElementById("panel-" + t);
+    const active = t === target;
+    if (btn) btn.setAttribute("aria-selected", active ? "true" : "false");
+    if (pnl) pnl.classList.toggle("hidden", !active);
+  });
+  if (options.updateHash !== false) {
+    const desiredHash = options.scrollId ? `#${options.scrollId}` : `#${target}`;
+    if (window.location.hash !== desiredHash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", desiredHash);
+    }
+  }
+  if (options.scrollId) {
+    const el = document.getElementById(options.scrollId);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (options.scrollTop) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function syncFromHash() {
+  const h = (window.location.hash || "").replace(/^#/, "").trim();
+  if (!h) {
+    activateTab("brief", { updateHash: false });
+  } else if (VALID_TABS.includes(h)) {
+    activateTab(h, { updateHash: false });
+  } else if (LEGACY_DATA_ANCHORS.has(h)) {
+    activateTab("data", { updateHash: false, scrollId: h });
+  } else {
+    activateTab("brief", { updateHash: false });
+  }
+}
+
+// --- Serious Cases rendering ---
+function renderSeriousCases() {
+  const grid = document.getElementById("casesGrid");
+  const countEl = document.getElementById("caseCountTxt");
+  if (!grid || !cachedSummary || !Array.isArray(cachedSummary.serious_cases)) return;
+  const cat = document.getElementById("caseCatFilter").value;
+  const tier = document.getElementById("caseTierFilter").value;
+  const items = cachedSummary.serious_cases.filter(c =>
+    (!cat || c.category === cat) && (!tier || c.assurance_tier === tier)
+  );
+  countEl.textContent = `Showing ${items.length} of ${cachedSummary.serious_cases.length} anonymized cases`;
+  if (!items.length) {
+    grid.innerHTML = `<div class="callout sans">No anonymized cases match the selected filters.</div>`;
+    return;
+  }
+  grid.innerHTML = items.map(c => `<article class="case-card ${c.severity === "medium" ? "sev-medium-card" : ""}">
+    <div class="case-head">
+      <span class="case-id mono">${esc(c.case_id)}</span>
+      <div class="case-tags">
+        <span class="badge sev-${esc(c.severity)}">${esc(c.severity)}</span>
+        <span class="badge tier-badge">${esc(c.category_label)}</span>
+        <span class="badge tier-badge">tier: ${esc(c.assurance_tier)}</span>
+        <span class="badge tier-badge">${esc(c.boundary)}</span>
+      </div>
+    </div>
+    <div class="case-metric">${esc(c.summary_metric)}<span class="case-mag">(${esc(c.magnitude_label)})</span></div>
+    <div class="case-formula mono">${esc(c.detector_id)} · ${esc(c.rule_code)} — ${esc(c.formula_note)}</div>
+    <div class="case-block why"><strong>Why This Is Serious (Gravity)</strong>${esc(c.gravity_why)}</div>
+    <div class="case-block caveat"><strong>How Our Assessment Could Be Wrong (Benign Caveat)</strong>${esc(c.could_be_wrong_if)}</div>
+  </article>`).join("");
+}
+
 function renderSummary(d) {
+  cachedSummary = d;
   const den = d.denominator;
+  const alarm = d.alarm_summary || null;
+
   document.getElementById("briefMeta").textContent =
     `Run ${d.run_id} · Pre-registration ${d.prereg_tag} · Generated ${d.generated_date} · S9 Legal Gate: ${d.s9_status}`;
+  const hdrMeta = document.getElementById("headerRunMeta");
+  if (hdrMeta) hdrMeta.textContent = `${d.run_id} · ${d.prereg_tag} · n=${den.fy25_26_screened.toLocaleString()} FY25–26`;
 
-  const kpis = [
-    ["FY25–26 Screened", `${den.fy25_26_screened.toLocaleString()} / ${den.fy25_26_index.toLocaleString()}`, `${((den.fy25_26_screened / den.fy25_26_index) * 100).toFixed(1)}% coverage`],
-    ["Clean (NO_SIGNAL)", den.fy25_26_no_signal.toLocaleString(), `${((den.fy25_26_no_signal / den.fy25_26_screened) * 100).toFixed(1)}% of screened`],
-    ["H1: Reasonable vs None", `${pct(d.h1_overall.find(x => x.assurance_tier === "reasonable")?.rate)} / ${pct(d.h1_overall.find(x => x.assurance_tier === "none")?.rate)}`, "overlapping 95% CIs"],
-    ["H2: Denom-Scale", pct(d.h2_denom_scale.summary.rate), `${d.h2_denom_scale.summary.k} filings (uniform ratio)`],
-    ["H2: PPP Outside 15–30", pct(d.h2_energy_ppp.outside_15_30.rate), `${d.h2_energy_ppp.outside_15_30.k} / ${d.h2_energy_ppp.total} Energy ratios`],
-    ["H3: YoY Drift >5%", pct(d.h3_vintage_drift.pairs.rate), `${d.h3_vintage_drift.pairs.k} / ${d.h3_vintage_drift.pairs.n} matched pairs`]
+  const kpis = alarm ? [
+    ["FY25–26 Screened", `${den.fy25_26_screened.toLocaleString()} / ${den.fy25_26_index.toLocaleString()}`, `${((den.fy25_26_screened / den.fy25_26_index) * 100).toFixed(1)}% universe coverage`, ""],
+    ["Completely Clean", pct(alarm.clean.rate), `${alarm.clean.k} filings (NO_SIGNAL)`, "clean"],
+    ["PPP-Only Quirks", pct(alarm.ppp_only_quirks.rate), `${alarm.ppp_only_quirks.k} filings (clerical/ratio only)`, "quirk"],
+    ["Hard Physics / Mass", pct(alarm.hard_physical_mass.rate), `${alarm.hard_physical_mass.k} filings (GHG EF, water/waste)`, "alarm"],
+    ["Any Non-PPP Alarm", pct(alarm.combined_serious_single.rate), `${alarm.combined_serious_single.k} / ${alarm.n_cy} single-filing`, "alarm"],
+    ["Extreme YoY (>=10x)", pct(alarm.yoy_drift_extreme_10x.rate), `${alarm.yoy_drift_extreme_10x.k} / ${alarm.n_pairs} matched pairs`, "alarm"]
+  ] : [
+    ["FY25–26 Screened", `${den.fy25_26_screened.toLocaleString()} / ${den.fy25_26_index.toLocaleString()}`, `${((den.fy25_26_screened / den.fy25_26_index) * 100).toFixed(1)}% coverage`, ""],
+    ["Clean (NO_SIGNAL)", den.fy25_26_no_signal.toLocaleString(), `${((den.fy25_26_no_signal / den.fy25_26_screened) * 100).toFixed(1)}% of screened`, "clean"],
+    ["H1: Reasonable vs None", `${pct(d.h1_overall.find(x => x.assurance_tier === "reasonable")?.rate)} / ${pct(d.h1_overall.find(x => x.assurance_tier === "none")?.rate)}`, "overlapping 95% CIs", ""],
+    ["H2: Denom-Scale", pct(d.h2_denom_scale.summary.rate), `${d.h2_denom_scale.summary.k} filings (uniform ratio)`, "alarm"],
+    ["H2: PPP Outside 15–30", pct(d.h2_energy_ppp.outside_15_30.rate), `${d.h2_energy_ppp.outside_15_30.k} / ${d.h2_energy_ppp.total} Energy ratios`, "quirk"],
+    ["H3: YoY Drift >5%", pct(d.h3_vintage_drift.pairs.rate), `${d.h3_vintage_drift.pairs.k} / ${d.h3_vintage_drift.pairs.n} matched pairs`, "alarm"]
   ];
-  document.getElementById("kpiStrip").innerHTML = kpis.map(([l, v, s]) =>
-    `<div class="kpi"><div class="k-label">${esc(l)}</div><div class="k-val">${esc(v)}</div><div class="k-sub">${esc(s)}</div></div>`
+
+  document.getElementById("kpiStrip").innerHTML = kpis.map(([l, v, s, cls]) =>
+    `<div class="kpi ${cls}"><div class="k-label">${esc(l)}</div><div class="k-val">${esc(v)}</div><div class="k-sub">${esc(s)}</div></div>`
   ).join("");
+
+  if (alarm) {
+    const abRows = [
+      ["Clean (Single-Filing NO_SIGNAL)", "Pass", alarm.clean, "Passed every arithmetic, mass-balance, GHG physics, unit, and denominator check."],
+      ["PPP-Only Ratio Quirks", "Low / Clerical", alarm.ppp_only_quirks, "Only PPP adjustment ratio outside [10, 40] or inconsistent across tables; physical totals otherwise clean."],
+      ["Severe Ratio / Denominator Break*", "Medium–High", alarm.severe_ratio_denom, `Includes ${alarm.severe_ratio_denom.sub.uniform_denom} uniform multi-table mismatches (${alarm.severe_ratio_denom.sub.pow10} power-of-10, ${alarm.severe_ratio_denom.sub.alt_denom} alt denominator).`],
+      ["Hard Physical / Mass-Balance Violations*", "High", alarm.hard_physical_mass, `${alarm.hard_physical_mass.sub.ghg_energy_physics} GHG–energy physics impossibilities; ${alarm.hard_physical_mass.sub.water_waste_mass} water/waste mass-balance violations.`],
+      ["Combined Non-PPP Single-Filing Alarms", "Substantive", alarm.combined_serious_single, "Any filing with at least one non-PPP single-filing check triggered (clean + PPP-only + combined = 100%)."],
+      ["Cross-Year Revision > 5% (Matched Pair)", "Monitor", alarm.yoy_drift_any_5pct, "FY24–25 reported differently in FY25–26 prior-year column vs original FY24–25 filing."],
+      ["Material Cross-Year Revision >= 20%", "Medium–High", alarm.yoy_drift_material_20pct, "Prior-year baseline moved by at least one-fifth without structured restatement code."],
+      ["Extreme Cross-Year Revision (>=10x / <=0.1x / from 0)", "High", alarm.yoy_drift_extreme_10x, "Order-of-magnitude rewrite of the same historical FY24–25 number across two filings."]
+    ];
+    document.getElementById("alarmBreakdownWrap").innerHTML = `<table>
+      <thead><tr><th>Bucket (*categories overlap)</th><th>Severity</th><th class="num">Count / Denom</th><th class="num">Share</th><th>Wilson 95% CI</th><th>Plain-English Meaning</th></tr></thead>
+      <tbody>${abRows.map(([lbl, sev, cell, note]) => `<tr>
+        <td><strong>${esc(lbl)}</strong></td>
+        <td class="mono muted">${esc(sev)}</td>
+        <td class="num mono">${cell.k} / ${cell.n}</td>
+        <td class="num mono">${pct(cell.rate)}</td>
+        <td>${ciBarHtml(cell)}</td>
+        <td class="muted">${esc(note)}</td>
+      </tr>`).join("")}</tbody>
+    </table>`;
+
+    document.getElementById("assuranceSeriousWrap").innerHTML = `<table>
+      <thead><tr><th>Serious Alarm Bucket</th><th>Denominator</th><th>none (Unassured)</th><th>reasonable (Assured)</th></tr></thead>
+      <tbody>${alarm.assurance_serious_compare.map(m => {
+        const noneRow = m.rows.find(r => r.assurance_tier === "none");
+        const reasRow = m.rows.find(r => r.assurance_tier === "reasonable");
+        return `<tr>
+          <td><strong>${esc(m.label)}</strong></td>
+          <td class="muted">${esc(m.denom_type)}</td>
+          <td class="mono">${esc(ciText(noneRow))}</td>
+          <td class="mono">${esc(ciText(reasRow))}</td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table>`;
+  }
+
+  renderSeriousCases();
 
   // H1 overall table
   document.getElementById("h1OverallWrap").innerHTML = `<table>
@@ -461,6 +589,32 @@ function renderLintTable() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Tab button listeners + keyboard navigation
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => activateTab(btn.dataset.tab, { scrollTop: false }));
+    btn.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const nextIdx = e.key === "ArrowRight" ? (idx + 1) % tabBtns.length : (idx - 1 + tabBtns.length) % tabBtns.length;
+        tabBtns[nextIdx].focus();
+        activateTab(tabBtns[nextIdx].dataset.tab);
+      }
+    });
+  });
+
+  // In-page jump buttons inside Policy Brief
+  document.querySelectorAll("[data-jump]").forEach(el => {
+    el.addEventListener("click", () => activateTab(el.dataset.jump, { scrollTop: true }));
+  });
+
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
+
+  // Case filters
+  document.getElementById("caseCatFilter").addEventListener("change", renderSeriousCases);
+  document.getElementById("caseTierFilter").addEventListener("change", renderSeriousCases);
+
   fetch("./data/g2_summary.json")
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(renderSummary)
