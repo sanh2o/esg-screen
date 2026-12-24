@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Zero-LLM deterministic integrity screen and browser-local XBRL linter for India SEBI BRSR sustainability filings (n = 2,395, prereg-v1).">
+<title>ESG-Screen — India SEBI BRSR XBRL Integrity Observatory &amp; Local Linter</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar sans">
+      <a class="back-link" href="https://sanh2o.github.io/">&larr; sanh2o</a>
+      <nav class="anchor-nav" aria-label="Sections">
+        <a href="#brief">60s Brief</a>
+        <a href="#h1">H1 Assurance</a>
+        <a href="#h2">H2 Scale &amp; PPP</a>
+        <a href="#h3">H3 Restatements</a>
+        <a href="#comparators">Comparators</a>
+        <a href="#linter">Local Linter</a>
+      </nav>
+    </div>
+    <div class="eyebrow sans">Tier 1 · Aggregate-Only Public Observatory · Frozen Pre-Registration prereg-v1</div>
+    <h1>ESG-Screen: Deterministic XBRL Integrity Observatory</h1>
+    <p class="sub">Zero-LLM forensic screen of India's FY2024–26 SEBI BRSR XBRL universe (<code>n = 2,395</code> filings) paired with a zero-upload, browser-local pre-filing linter (<code>v0.2.0</code>).</p>
+    <div class="pill-row sans">
+      <span class="pill pass">7 Detectors · 210/210 TP, 0/210 FP</span>
+      <span class="pill">S1–S9 Guards Enforced (n &ge; 200 CIs)</span>
+      <span class="pill warn">Aggregate-Only · Zero Named Entities (S9)</span>
+      <span class="pill pass">Zero-Upload Browser Linter</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="brief">
+    <h2>60-Second Brief</h2>
+    <p class="muted sans" id="briefMeta">Loading aggregate snapshot from <code>./data/g2_summary.json</code>…</p>
+    <div class="kpis sans" id="kpiStrip"></div>
+    <div class="callout sans">
+      <strong>Core scientific principle:</strong> <em>"No signal is also a result."</em> Every figure measures checkable arithmetic, conservation-of-mass, physical-bound, unit-scale, or cross-year comparison consistency inside publicly filed machine-readable XBRL documents. Zero intent attribution, zero company rankings, zero auditor rankings.
+    </div>
+  </section>
+
+  <section class="panel sans" id="h1">
+    <h2>H1 — Assurance Tier, Turnover Quartile &amp; Reporting Boundary</h2>
+    <p class="muted">Enforces S6: Wilson 95% confidence intervals and rates are shown <strong>only</strong> where group <code>n &ge; 200</code> (alphabetical default sort); smaller tiers display raw counts only.</p>
+    <h3>Overall Assurance Tiers (FY2025–26)</h3>
+    <div class="table-wrap" id="h1OverallWrap"></div>
+
+    <h3>Per-Rule Comparison (S6-Eligible Tiers: <code>none</code> vs. <code>reasonable</code>)</h3>
+    <div class="table-wrap" id="h1RuleWrap"></div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Stratified by CY Turnover Quartile</h3>
+        <div class="table-wrap" id="h1QuartileWrap"></div>
+      </div>
+      <div>
+        <h3>Half &times; Assurance Cross-Tab</h3>
+        <div class="table-wrap" id="h1HalfWrap"></div>
+      </div>
+    </div>
+
+    <h3>Stratified by Reporting Boundary (<code>consolidated</code> vs. <code>standalone</code>)</h3>
+    <div class="table-wrap" id="boundaryWrap"></div>
+
+    <div class="callout warn">
+      <strong>Confounding caveat:</strong> SEBI rolls out BRSR Core reasonable assurance sequentially by market capitalization (largest firms first), which also have more complex consolidated subsidiaries and Scope 3 boundaries. Observational rates are therefore <em>not</em> causal estimates of assurance effect — the actionable finding is that XBRL submission schemas currently lack automated deterministic pre-filing validation across all tiers.
+    </div>
+  </section>
+
+  <section class="panel sans" id="h2">
+    <h2>H2 — Unit/Scale Root Causes &amp; Energy PPP/INR Distribution</h2>
+    <div class="grid-2">
+      <div>
+        <h3><code>T1-DENOM-SCALE</code> Uniform Multi-Table Root Causes</h3>
+        <p class="muted" id="h2DenomSub"></p>
+        <div id="denomBars"></div>
+      </div>
+      <div>
+        <h3>Energy PPP/INR Ratio Distribution (Expected <code>15–30</code>)</h3>
+        <p class="muted" id="h2PppSub"></p>
+        <div id="pppBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel sans" id="h3">
+    <h2>H3 — Silent Cross-Year Restatements &amp; Full Rule Counts</h2>
+    <div class="grid-2">
+      <div>
+        <h3><code>T1-VINTAGE-DRIFT</code> by Metric (FY24–25 CY vs FY25–26 PY &gt; 5%)</h3>
+        <p class="muted" id="h3Sub"></p>
+        <div id="driftBars"></div>
+      </div>
+      <div>
+        <h3>All <code>g2_full_001</code> Rule Findings</h3>
+        <div class="table-wrap" id="allRulesWrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel sans" id="comparators">
+    <h2>Cross-Jurisdiction Comparators &amp; Frozen Detector Versions</h2>
+    <div class="grid-2">
+      <div class="table-wrap" id="compWrap"></div>
+      <div class="table-wrap" id="verWrap"></div>
+    </div>
+  </section>
+
+  <section class="panel sans" id="linter">
+    <h2>Zero-Upload Browser-Local XBRL Linter (<code>esg-lint v0.2.0</code>)</h2>
+    <p class="muted"><strong>100% browser-local:</strong> Files are parsed inside your browser via <code>DOMParser</code>; zero bytes are uploaded. Standalone offline copy: <code>site/linter.html</code>.</p>
+    <div class="grid-2">
+      <label class="drop" id="cyDrop">
+        <strong>1. Current-Year BRSR XBRL (<code>.xml</code>)</strong>
+        <span>Required for custom file check.</span>
+        <input type="file" id="cyFile" accept=".xml,text/xml,application/xml">
+      </label>
+      <label class="drop" id="pyDrop">
+        <strong>2. Prior-Year BRSR XBRL (<code>.xml</code>, optional)</strong>
+        <span>Enables <code>T1-VINTAGE-DRIFT</code> comparison.</span>
+        <input type="file" id="pyFile" accept=".xml,text/xml,application/xml">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="runBtn" disabled>Run 7 Deterministic Checks</button>
+      <button class="secondary" id="demoCleanBtn">Load Clean Sample</button>
+      <button class="secondary" id="demoErrBtn">Load Planted-Error Sample</button>
+      <button class="secondary" id="dlBtn" disabled>Download JSON Report</button>
+      <span id="statusTxt" class="mono muted"></span>
+    </div>
+
+    <div id="resultsPanel" class="hidden">
+      <div class="kpis" id="lintKpis"></div>
+      <div id="diagBox" class="callout high hidden"></div>
+      <div id="cleanBox" class="callout pass hidden">PASS — 0 deterministic inconsistencies detected across all active checks.</div>
+      <div id="findingsControls" class="hidden">
+        <div class="filters">
+          <label>Severity:
+            <select id="sevFilter">
+              <option value="">All</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <label>Detector:
+            <select id="detFilter">
+              <option value="">All</option>
+              <option value="T1-DENOM-SCALE">T1-DENOM-SCALE</option>
+              <option value="T1-ENERGY-ARITH">T1-ENERGY-ARITH</option>
+              <option value="T1-WATER-MASS">T1-WATER-MASS</option>
+              <option value="T1-WASTE-MASS">T1-WASTE-MASS</option>
+              <option value="T1-GHG-PHYSICS">T1-GHG-PHYSICS</option>
+              <option value="T1-SCALE-UNIT">T1-SCALE-UNIT</option>
+              <option value="T1-VINTAGE-DRIFT">T1-VINTAGE-DRIFT</option>
+            </select>
+          </label>
+          <span id="filteredCount" class="mono muted"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Detector</th>
+                <th>Rule</th>
+                <th>Context</th>
+                <th>Tag</th>
+                <th>Reported vs Expected</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="findingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sans">
+  ESG-Screen · Aggregate-only public observatory (<code>g2_full_001</code>, tag <code>prereg-v1</code>). SEBI BRSR unit <code>Non-SI:MtCO2e</code> denotes metric tonnes CO2e (<code>tCO2e</code>). Zero named entities published (S9 Status: PENDING).
+</footer>
+<script src="./app.js"></script>
+</body>
+</html>

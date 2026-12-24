@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESG-Lint — Local Zero-Upload XBRL Integrity Checker</title>
+<style>
+  :root {
+    --paper: #f5f3ee;
+    --card: #ffffff;
+    --ink: #1e2428;
+    --muted: #5a6268;
+    --border: #d9d4ca;
+    --accent: #2c4a52;
+    --accent-soft: #e6eef0;
+    --high: #9b2c2c;
+    --high-bg: #fbeaea;
+    --med: #9a5f08;
+    --med-bg: #fdf4e3;
+    --low: #2c5282;
+    --low-bg: #ebf2fa;
+    --pass: #2f6b4f;
+    --pass-bg: #e7f4ed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.5;
+  }
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  header {
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    padding: 1.25rem 1.5rem;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  h1 { margin: 0.25rem 0 0.3rem; font-size: 1.75rem; font-weight: 700; }
+  .sub { margin: 0; color: var(--muted); font-size: 0.96rem; }
+  .privacy {
+    margin-top: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--pass-bg);
+    color: var(--pass);
+    border: 1px solid #b9decb;
+    padding: 0.35rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  main { padding: 1.5rem; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  label.drop {
+    display: block;
+    border: 1.5px dashed #b9b2a4;
+    border-radius: 6px;
+    padding: 1rem;
+    background: #faf9f6;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  label.drop:hover, label.drop.dragover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  label.drop strong { display: block; font-size: 0.92rem; margin-bottom: 0.2rem; }
+  label.drop span { color: var(--muted); font-size: 0.82rem; }
+  input[type="file"] { display: block; margin-top: 0.5rem; font-size: 0.82rem; max-width: 100%; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; align-items: center; }
+  button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    padding: 0.45rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.secondary {
+    background: var(--card);
+    color: var(--accent);
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .kpi {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.75rem 0.9rem;
+    background: #faf9f6;
+  }
+  .kpi .k-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi .k-val { font-size: 1.35rem; font-weight: 700; margin-top: 0.15rem; }
+  .diagnosis {
+    border-left: 4px solid var(--high);
+    background: var(--high-bg);
+    padding: 0.7rem 0.95rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+  .clean-box {
+    border-left: 4px solid var(--pass);
+    background: var(--pass-bg);
+    color: var(--pass);
+    padding: 0.75rem 0.95rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; align-items: center; }
+  select {
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.84rem;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.6rem; text-align: left; vertical-align: top; }
+  th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: #faf9f6; }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .sev-high { background: var(--high-bg); color: var(--high); }
+  .sev-medium { background: var(--med-bg); color: var(--med); }
+  .sev-low { background: var(--low-bg); color: var(--low); }
+  .note { color: var(--muted); font-size: 0.8rem; margin-top: 0.75rem; }
+  footer { padding: 0 1.5rem 2rem; color: var(--muted); font-size: 0.78rem; text-align: center; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow sans">ESG-Screen · Gate G1 Tooling · Deterministic XBRL Checker (v0.2.0)</div>
+    <h1>ESG-Lint — Local BRSR XBRL Integrity Checker</h1>
+    <p class="sub">Checks energy arithmetic, water &amp; waste mass balance, GHG emission-factor physics, PPP consistency, pure-unit scales, uniform turnover-denominator mismatches, and cross-year vintage drift.</p>
+    <div class="privacy sans">100% Browser-Local — Zero bytes leave your machine. No server, no cookies, no external requests.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel sans">
+    <div class="grid-2">
+      <label class="drop" id="cyDrop">
+        <strong>1. Current-Year BRSR XBRL (`.xml`)</strong>
+        <span>Required. Parsed locally with the browser's built-in XML parser.</span>
+        <input type="file" id="cyFile" accept=".xml,text/xml,application/xml">
+      </label>
+      <label class="drop" id="pyDrop">
+        <strong>2. Prior-Year BRSR XBRL (`.xml`, optional)</strong>
+        <span>Optional. Enables <code>T1-VINTAGE-DRIFT</code> comparison (FY<sub>t</sub> PY vs FY<sub>t-1</sub> CY).</span>
+        <input type="file" id="pyFile" accept=".xml,text/xml,application/xml">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="runBtn" disabled>Run 7 Deterministic Checks</button>
+      <button class="secondary" id="demoCleanBtn">Load Clean Sample</button>
+      <button class="secondary" id="demoErrBtn">Load Planted-Error Sample</button>
+      <button class="secondary" id="dlBtn" disabled>Download JSON Report</button>
+      <span id="statusTxt" class="mono" style="font-size:0.78rem;color:#5a6268;"></span>
+    </div>
+    <p class="note">Core principle: <em>"No signal is also a result."</em> Findings describe checkable internal numeric consistency inside a public filing — never intent, blame, or entity ranking.</p>
+  </section>
+
+  <section class="panel sans hidden" id="resultsPanel">
+    <div class="kpis" id="kpiStrip"></div>
+    <div id="diagBox" class="diagnosis hidden"></div>
+    <div id="cleanBox" class="clean-box hidden">PASS — 0 deterministic inconsistencies detected across all active checks.</div>
+
+    <div id="findingsControls" class="hidden">
+      <div class="filters">
+        <label>Severity:
+          <select id="sevFilter">
+            <option value="">All</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label>Detector:
+          <select id="detFilter">
+            <option value="">All</option>
+            <option value="T1-DENOM-SCALE">T1-DENOM-SCALE</option>
+            <option value="T1-ENERGY-ARITH">T1-ENERGY-ARITH</option>
+            <option value="T1-WATER-MASS">T1-WATER-MASS</option>
+            <option value="T1-WASTE-MASS">T1-WASTE-MASS</option>
+            <option value="T1-GHG-PHYSICS">T1-GHG-PHYSICS</option>
+            <option value="T1-SCALE-UNIT">T1-SCALE-UNIT</option>
+            <option value="T1-VINTAGE-DRIFT">T1-VINTAGE-DRIFT</option>
+          </select>
+        </label>
+        <span id="filteredCount" class="mono" style="font-size:0.78rem;color:#5a6268;"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Detector</th>
+              <th>Rule</th>
+              <th>Context</th>
+              <th>Tag</th>
+              <th>Reported vs Expected</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sans">
+  ESG-Screen (local prototype, Gate G1 · <code>prereg-v1</code>). Parity target: Python <code>v0.2.0</code> deterministic detectors. Note: SEBI BRSR unit <code>Non-SI:MtCO2e</code> represents metric tonnes CO2e (<code>tCO2e</code>).
+</footer>
+
+<script>
+"use strict";
+
+const DETECTOR_VERSIONS = {
+  "T1-ENERGY-ARITH": "0.1.0",
+  "T1-WATER-MASS": "0.1.1",
+  "T1-WASTE-MASS": "0.1.1",
+  "T1-GHG-PHYSICS": "0.2.0",
+  "T1-SCALE-UNIT": "0.1.1",
+  "T1-DENOM-SCALE": "0.2.0",
+  "T1-VINTAGE-DRIFT": "0.1.0"
+};
+
+const NON_FACT_TAGS = new Set([
+  "xbrl", "schemaRef", "linkbaseRef", "roleRef", "arcroleRef", "context",
+  "entity", "identifier", "segment", "scenario", "explicitMember", "typedMember",
+  "period", "startDate", "endDate", "instant", "forever", "unit", "measure",
+  "divide", "unitNumerator", "unitDenominator", "footnoteLink", "footnote",
+  "footnoteArc", "loc"
+]);
+
+function localName(node) {
+  return node.localName || (node.tagName ? node.tagName.split(":").pop() : "");
+}
+
+function parseNum(raw) {
+  const s = (raw || "").trim().replace(/,/g, "");
+  if (!s || /^(na|n\/a|nil|null|-|—)$/i.test(s)) return null;
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return null;
+  const v = Number(s);
+  return Number.isFinite(v) ? v : null;
+}
+
+function relDiff(reported, expected) {
+  const denom = Math.max(Math.abs(expected), Math.abs(reported), 1e-18);
+  return Math.abs(reported - expected) / denom;
+}
+
+function fmt(n) {
+  if (n === null || n === undefined || !Number.isFinite(n)) return "—";
+  if (Math.abs(n) !== 0 && (Math.abs(n) < 1e-3 || Math.abs(n) >= 1e5)) return n.toExponential(3);
+  return Number(n.toPrecision(5)).toString();
+}
+
+function durationDays(ctx) {
+  if (!ctx.periodStart || !ctx.periodEnd) return 0;
+  const d0 = Date.parse(ctx.periodStart.slice(0, 10));
+  const d1 = Date.parse(ctx.periodEnd.slice(0, 10));
+  if (Number.isNaN(d0) || Number.isNaN(d1)) return 0;
+  return Math.max(0, Math.round((d1 - d0) / 86400000));
+}
+
+function parseXbrl(xmlText, label) {
+  const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+  const parseErr = doc.getElementsByTagName("parsererror");
+  if (parseErr && parseErr.length > 0) {
+    throw new Error("XML parse error in " + label);
+  }
+  const units = {};
+  const contexts = {};
+  const facts = [];
+  const els = doc.getElementsByTagName("*");
+
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i];
+    const ln = localName(el);
+    if (ln === "unit" && el.getAttribute("id")) {
+      const ms = [];
+      const children = el.getElementsByTagName("*");
+      for (let j = 0; j < children.length; j++) {
+        if (localName(children[j]) === "measure" && children[j].textContent) {
+          ms.push(children[j].textContent.trim());
+        }
+      }
+      units[el.getAttribute("id")] = ms;
+    } else if (ln === "context" && el.getAttribute("id")) {
+      let start = null, end = null, inst = null;
+      const dims = [];
+      const children = el.getElementsByTagName("*");
+      for (let j = 0; j < children.length; j++) {
+        const c = children[j];
+        const cl = localName(c);
+        if (cl === "startDate" && c.textContent) start = c.textContent.trim();
+        else if (cl === "endDate" && c.textContent) end = c.textContent.trim();
+        else if (cl === "instant" && c.textContent) inst = c.textContent.trim();
+        else if (cl === "explicitMember" || cl === "typedMember") {
+          dims.push([(c.getAttribute("dimension") || "").split(":").pop(), (c.textContent || "").trim()]);
+        }
+      }
+      const cid = el.getAttribute("id");
+      contexts[cid] = { contextId: cid, periodStart: start, periodEnd: end, instant: inst, dims, isMain: dims.length === 0 };
+    }
+  }
+
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i];
+    const ln = localName(el);
+    if (NON_FACT_TAGS.has(ln)) continue;
+    const ctxRef = el.getAttribute("contextRef");
+    if (!ctxRef) continue;
+    if ((el.getAttribute("xsi:nil") || "").toLowerCase() === "true") continue;
+    const raw = (el.textContent || "").trim();
+    if (!raw) continue;
+    const unitRef = el.getAttribute("unitRef");
+    const ctx = contexts[ctxRef] || { isMain: false };
+    facts.push({
+      tag: ln,
+      contextId: ctxRef,
+      isMain: ctx.isMain,
+      unitRef: unitRef || "",
+      unitMeasures: unitRef ? (units[unitRef] || []) : [],
+      raw,
+      num: unitRef ? parseNum(raw) : null
+    });
+  }
+
+  // Main CY / PY selection
+  let cy = null, py = null;
+  if (contexts.DCYMain && contexts.DCYMain.isMain) {
+    cy = "DCYMain";
+    if (contexts.DPYMain && contexts.DPYMain.isMain) py = "DPYMain";
+  }
+  if (!cy || !py) {
+    const cands = Object.values(contexts)
+      .filter(c => c.isMain && c.periodStart && c.periodEnd && durationDays(c) >= 180)
+      .sort((a, b) => (b.periodEnd || "").localeCompare(a.periodEnd || "") || durationDays(b) - durationDays(a));
+    if (!cy && cands.length) cy = cands[0].contextId;
+    if (!py && cy) {
+      const cyEnd = contexts[cy].periodEnd || "";
+      const prev = cands.find(c => c.contextId !== cy && (c.periodEnd || "") < cyEnd);
+      if (prev) py = prev.contextId;
+    }
+  }
+
+  // Assurance classification
+  let hasReas = false, hasLim = false, hasNo = false;
+  for (const f of facts) {
+    if (!f.isMain) continue;
+    const low = f.tag.toLowerCase();
+    const vlow = f.raw.toLowerCase();
+    if (low.includes("assurancesubtype") || low.includes("typeofassurance")) {
+      if (vlow.includes("reasonable")) hasReas = true;
+      else if (vlow.includes("limited")) hasLim = true;
+      else if (["na", "n/a", "not applicable", "none", "no"].includes(vlow)) hasNo = true;
+    } else if (low.includes("anyindependentassessment") && /(energy|water|greenhouse|waste)/.test(low)) {
+      if (["false", "no", "0"].includes(vlow)) hasNo = true;
+    }
+  }
+  const assurance = (hasReas && hasLim) ? "mixed" : hasReas ? "reasonable" : hasLim ? "limited" : hasNo ? "none" : "unknown";
+
+  return {
+    label,
+    factCount: facts.length,
+    facts,
+    contexts,
+    cy,
+    py,
+    assurance,
+    mainNum(tag, period) {
+      const target = period === "CY" ? cy : py;
+      if (!target) return null;
+      return facts.find(f => f.contextId === target && f.isMain && f.tag === tag && f.num !== null) || null;
+    },
+    firstNum(tags, period) {
+      for (const t of tags) {
+        const hit = this.mainNum(t, period);
+        if (hit) return hit;
+      }
+      return null;
+    }
+  };
+}
+
+function classifyRootCause(r) {
+  if (r >= 0.95e7 && r <= 1.05e7) return ["CRORES_VS_INR_1E7", true];
+  if (r >= 0.95e6 && r <= 1.05e6) return ["MILLIONS_VS_INR_1E6", true];
+  if (r >= 0.95e5 && r <= 1.05e5) return ["LAKHS_VS_INR_1E5", true];
+  if (r >= 0.95e-7 && r <= 1.05e-7) return ["TURNOVER_IN_CRORES_1E-7", true];
+  if (r >= 0.95e-5 && r <= 1.05e-5) return ["TURNOVER_IN_LAKHS_1E-5", true];
+  return ["ALT_TURNOVER_DENOMINATOR", false];
+}
+
+function addFinding(out, detId, rule, sev, ctx, tag, rep, exp, snippet, details) {
+  out.push({
+    detector_id: detId,
+    detector_version: DETECTOR_VERSIONS[detId],
+    rule_code: rule,
+    severity: sev,
+    context_id: ctx || "",
+    tag: tag || "",
+    reported_value: rep,
+    expected_value: exp,
+    evidence_snippet: snippet,
+    details: details || {}
+  });
+}
+
+function runChecks(pf, priorPf) {
+  const out = [];
+  for (const period of ["CY", "PY"]) {
+    const ctx = period === "CY" ? pf.cy : pf.py;
+    if (!ctx) continue;
+
+    // 1. T1-ENERGY-ARITH
+    const ren = pf.firstNum(["TotalEnergyConsumedFromRenewableSources"], period);
+    const nonRen = pf.firstNum(["TotalEnergyConsumedFromNonRenewableSources"], period);
+    const eTot = pf.firstNum(["TotalEnergyConsumedFromRenewableAndNonRenewableSources"], period);
+    const rev = pf.firstNum(["Turnover"], period);
+    const eInt = pf.firstNum(["EnergyIntensityPerRupeeOfTurnover"], period);
+
+    for (const f of [ren, nonRen, eTot]) {
+      if (f && f.num < 0) addFinding(out, "T1-ENERGY-ARITH", "NEGATIVE_ENERGY", "high", ctx, f.tag, f.num, 0, `[${period}] ${f.tag}=${f.num} < 0`);
+    }
+    if (ren && nonRen && eTot) {
+      const exp = ren.num + nonRen.num;
+      const rd = relDiff(eTot.num, exp);
+      if (rd > 0.02 && Math.abs(eTot.num - exp) > 1.0) {
+        addFinding(out, "T1-ENERGY-ARITH", "ENERGY_TOTAL_MISMATCH", rd >= 0.1 ? "high" : "medium", ctx, eTot.tag, eTot.num, exp,
+          `[${period}] total=${fmt(eTot.num)} vs ren+non_ren=${fmt(exp)} (diff=${(rd * 100).toFixed(2)}%)`);
+      }
+    }
+    for (const [grp, subs, gTot] of [
+      ["renewable", ["TotalElectricityConsumptionFromRenewableSources", "TotalFuelConsumptionFromRenewableSources", "EnergyConsumptionThroughOtherSourcesFromRenewableSources"], ren],
+      ["non_renewable", ["TotalElectricityConsumptionFromNonRenewableSources", "TotalFuelConsumptionFromNonRenewableSources", "EnergyConsumptionThroughOtherSourcesFromNonRenewableSources"], nonRen]
+    ]) {
+      if (!gTot) continue;
+      const parts = subs.map(t => pf.mainNum(t, period)).filter(Boolean);
+      if (parts.length >= 2) {
+        const ssum = parts.reduce((a, b) => a + b.num, 0);
+        const rd = relDiff(gTot.num, ssum);
+        if (rd > 0.02 && Math.abs(gTot.num - ssum) > 1.0) {
+          addFinding(out, "T1-ENERGY-ARITH", "ENERGY_SUBSOURCE_MISMATCH", rd >= 0.1 ? "high" : "medium", ctx, gTot.tag, gTot.num, ssum,
+            `[${period}] ${grp}_total=${fmt(gTot.num)} vs sub_sum=${fmt(ssum)}`);
+        }
+      }
+    }
+    if (eTot && rev && eInt && eTot.num > 0 && rev.num > 0 && eInt.num > 0) {
+      const exp = eTot.num / rev.num;
+      const rd = relDiff(eInt.num, exp);
+      if (rd > 0.05) {
+        const ratio = eInt.num / exp;
+        addFinding(out, "T1-ENERGY-ARITH", "ENERGY_INTENSITY_MISMATCH", (ratio >= 5 || ratio <= 0.2 || rd >= 0.25) ? "high" : "medium",
+          ctx, eInt.tag, eInt.num, exp, `[${period}] reported=${fmt(eInt.num)} vs total/turnover=${fmt(exp)} (ratio=${fmt(ratio)}x)`);
+      }
+    }
+
+    // 2. T1-WATER-MASS
+    const wd = pf.firstNum(["TotalVolumeOfWaterWithdrawal", "TotalWaterWithdrawal"], period);
+    const wCons = pf.firstNum(["TotalVolumeOfWaterConsumption"], period);
+    const wDis = pf.firstNum(["TotalWaterDischargedInKilolitres"], period);
+    const wInt = pf.firstNum(["WaterIntensityPerRupeeOfTurnover"], period);
+    if (wd) {
+      const wParts = [
+        ["WaterWithdrawalBySurfaceWater", "WaterWithdrawalFromSurfaceWater"],
+        ["WaterWithdrawalByGroundwater", "WaterWithdrawalFromGroundWater"],
+        ["WaterWithdrawalByThirdPartyWater", "WaterWithdrawalFromThirdPartyWater"],
+        ["WaterWithdrawalBySeawaterOrDesalinatedWater", "WaterWithdrawalFromSeawaterOrDesalinatedWater"],
+        ["WaterWithdrawalByOthers", "WaterWithdrawalFromOthers"]
+      ].map(g => pf.firstNum(g, period)).filter(Boolean);
+      if (wParts.length >= 2) {
+        const ssum = wParts.reduce((a, b) => a + b.num, 0);
+        const rd = relDiff(wd.num, ssum);
+        if (rd > 0.02 && Math.abs(wd.num - ssum) > 1.0) {
+          addFinding(out, "T1-WATER-MASS", "WATER_SUBSOURCE_MISMATCH", rd >= 0.1 ? "high" : "medium", ctx, wd.tag, wd.num, ssum,
+            `[${period}] withdrawal=${fmt(wd.num)} vs source_sum=${fmt(ssum)}`);
+        }
+      }
+    }
+    if (wd && wCons && wd.num > 0 && wCons.num > wd.num * 1.02 && (wCons.num - wd.num) > 1.0) {
+      addFinding(out, "T1-WATER-MASS", "WATER_CONSUMPTION_EXCEEDS_WITHDRAWAL", wCons.num > wd.num * 1.1 ? "high" : "medium",
+        ctx, wCons.tag, wCons.num, wd.num, `[${period}] consumption=${fmt(wCons.num)} kL > withdrawal=${fmt(wd.num)} kL`);
+    }
+    if (wd && wDis && wd.num > 0 && wDis.num > wd.num * 1.02 && (wDis.num - wd.num) > 1.0) {
+      addFinding(out, "T1-WATER-MASS", "WATER_DISCHARGE_EXCEEDS_WITHDRAWAL", wDis.num > wd.num * 1.1 ? "high" : "medium",
+        ctx, wDis.tag, wDis.num, wd.num, `[${period}] discharge=${fmt(wDis.num)} kL > withdrawal=${fmt(wd.num)} kL`);
+    }
+    if (wCons && rev && wInt && wCons.num > 0 && rev.num > 0 && wInt.num > 0) {
+      const exp = wCons.num / rev.num;
+      const rd = relDiff(wInt.num, exp);
+      if (rd > 0.05) {
+        const ratio = wInt.num / exp;
+        addFinding(out, "T1-WATER-MASS", "WATER_INTENSITY_MISMATCH", (ratio >= 5 || ratio <= 0.2 || rd >= 0.25) ? "high" : "medium",
+          ctx, wInt.tag, wInt.num, exp, `[${period}] reported=${fmt(wInt.num)} vs consumption/turnover=${fmt(exp)} (ratio=${fmt(ratio)}x)`);
+      }
+    }
+
+    // 3. T1-WASTE-MASS
+    const wGen = pf.firstNum(["TotalWasteGenerated"], period);
+    const wRec = pf.firstNum(["TotalWasteRecovered"], period);
+    const wDisp = pf.firstNum(["TotalWasteDisposed"], period);
+    const wstInt = pf.firstNum(["WasteIntensityPerRupeeOfTurnover"], period);
+    if (wGen) {
+      const cats = [
+        ["PlasticWaste"], ["EWaste"], ["BioMedicalWaste"], ["ConstructionAndDemolitionWaste"],
+        ["BatteryWaste"], ["RadioactiveWaste"], ["OtherHazardousWaste", "OtherHazardousWasteGenerated"],
+        ["OtherNonHazardousWasteGenerated", "OtherNonHazardousWaste"]
+      ].map(g => pf.firstNum(g, period)).filter(Boolean);
+      if (cats.length >= 2) {
+        const csum = cats.reduce((a, b) => a + b.num, 0);
+        const rd = relDiff(wGen.num, csum);
+        if (rd > 0.02 && Math.abs(wGen.num - csum) > 0.5) {
+          addFinding(out, "T1-WASTE-MASS", "WASTE_CATEGORY_SUM_MISMATCH", rd >= 0.1 ? "high" : "medium", ctx, wGen.tag, wGen.num, csum,
+            `[${period}] generated=${fmt(wGen.num)} t vs category_sum=${fmt(csum)} t`);
+        }
+      }
+    }
+    for (const [rc, tags, tot] of [
+      ["WASTE_RECOVERED_SUM_MISMATCH", ["WasteRecoveredThroughRecycled", "WasteRecoveredThroughReUsed", "WasteRecoveredThroughOtherRecoveryOperations"], wRec],
+      ["WASTE_DISPOSED_SUM_MISMATCH", ["WasteDisposedByIncineration", "WasteDisposedByLandfilling", "WasteDisposedByOtherDisposalOperations"], wDisp]
+    ]) {
+      if (!tot) continue;
+      const parts = tags.map(t => pf.mainNum(t, period)).filter(Boolean);
+      if (parts.length >= 2) {
+        const ssum = parts.reduce((a, b) => a + b.num, 0);
+        const rd = relDiff(tot.num, ssum);
+        if (rd > 0.02 && Math.abs(tot.num - ssum) > 0.5) {
+          addFinding(out, "T1-WASTE-MASS", rc, rd >= 0.1 ? "high" : "medium", ctx, tot.tag, tot.num, ssum,
+            `[${period}] ${tot.tag}=${fmt(tot.num)} t vs sub_sum=${fmt(ssum)} t`);
+        }
+      }
+    }
+    if (wGen && wRec && wDisp && wGen.num > 0 && (wRec.num + wDisp.num) > wGen.num * 1.05 && ((wRec.num + wDisp.num) - wGen.num) > 1.0) {
+      addFinding(out, "T1-WASTE-MASS", "WASTE_MASS_BALANCE_VIOLATION", "high", ctx, wGen.tag, wRec.num + wDisp.num, wGen.num,
+        `[${period}] rec+disp=${fmt(wRec.num + wDisp.num)} t > generated=${fmt(wGen.num)} t`);
+    }
+    if (wGen && rev && wstInt && wGen.num > 0 && rev.num > 0 && wstInt.num > 0) {
+      const exp = wGen.num / rev.num;
+      const rd = relDiff(wstInt.num, exp);
+      if (rd > 0.05) {
+        const ratio = wstInt.num / exp;
+        addFinding(out, "T1-WASTE-MASS", "WASTE_INTENSITY_MISMATCH", (ratio >= 5 || ratio <= 0.2 || rd >= 0.25) ? "high" : "medium",
+          ctx, wstInt.tag, wstInt.num, exp, `[${period}] reported=${fmt(wstInt.num)} vs generated/turnover=${fmt(exp)} (ratio=${fmt(ratio)}x)`);
+      }
+    }
+
+    // 4. T1-GHG-PHYSICS (v0.2.0)
+    const s1 = pf.firstNum(["TotalScope1Emissions"], period);
+    const s2 = pf.firstNum(["TotalScope2Emissions"], period);
+    const s3 = pf.firstNum(["TotalScope3Emissions"], period);
+    const s12Int = pf.firstNum(["TotalScope1AndScope2EmissionsIntensityPerRupeeOfTurnover"], period);
+    const s3Int = pf.firstNum(["TotalScope3EmissionsPerRupeeOfTurnover"], period);
+    if (s1 && s2 && rev && s12Int && (s1.num + s2.num) > 0 && rev.num > 0 && s12Int.num > 0) {
+      const exp = (s1.num + s2.num) / rev.num;
+      const rd = relDiff(s12Int.num, exp);
+      if (rd > 0.05) {
+        const ratio = s12Int.num / exp;
+        addFinding(out, "T1-GHG-PHYSICS", "GHG_INTENSITY_MISMATCH", (ratio >= 5 || ratio <= 0.2 || rd >= 0.25) ? "high" : "medium",
+          ctx, s12Int.tag, s12Int.num, exp, `[${period}] S1+S2 intensity=${fmt(s12Int.num)} vs ${fmt(exp)} (ratio=${fmt(ratio)}x)`);
+      }
+    }
+    if (s3 && rev && s3Int && s3.num > 0 && rev.num > 0 && s3Int.num > 0) {
+      const exp = s3.num / rev.num;
+      const rd = relDiff(s3Int.num, exp);
+      if (rd > 0.05) {
+        const ratio = s3Int.num / exp;
+        addFinding(out, "T1-GHG-PHYSICS", "GHG_SCOPE3_INTENSITY_MISMATCH", (ratio >= 5 || ratio <= 0.2 || rd >= 0.25) ? "high" : "medium",
+          ctx, s3Int.tag, s3Int.num, exp, `[${period}] S3 intensity=${fmt(s3Int.num)} vs ${fmt(exp)} (ratio=${fmt(ratio)}x)`);
+      }
+    }
+    if (s1 && s2 && nonRen && nonRen.num > 100 && (s1.num + s2.num) > 0) {
+      const ef = (s1.num + s2.num) / nonRen.num;
+      if (ef > 2.5 || ef < 0.002) {
+        const hint = ef > 2.5 ? "LIKELY_TJ_AS_GJ_OR_KG_AS_T" : "LIKELY_MJ_AS_GJ";
+        addFinding(out, "T1-GHG-PHYSICS", "GHG_ENERGY_EF_IMPOSSIBLE", "high", ctx, s1.tag, ef, 0.12,
+          `[${period}] implied EF=${fmt(ef)} tCO2e/GJ (${hint}; typical ~0.05-0.25)`);
+      }
+    }
+    const pppPairs = [
+      ["energy", "EnergyIntensityPerRupeeOfTurnover", "EnergyIntensityPerRupeeOfTurnoverAdjustingForPurchasingPowerParity"],
+      ["water", "WaterIntensityPerRupeeOfTurnover", "WaterIntensityPerRupeeOfTurnoverAdjustingForPurchasingPowerParity"],
+      ["ghg", "TotalScope1AndScope2EmissionsIntensityPerRupeeOfTurnover", "TotalScope1AndScope2EmissionsIntensityPerRupeeOfTurnoverAdjustedForPurchasingPowerParity"],
+      ["waste", "WasteIntensityPerRupeeOfTurnover", "WasteIntensityPerRupeeOfTurnoverAdjustingForPurchasingPowerParity"]
+    ];
+    const pppRatios = [];
+    for (const [lbl, ti, tp] of pppPairs) {
+      const fi = pf.mainNum(ti, period), fp = pf.mainNum(tp, period);
+      if (fi && fp && fi.num > 0 && fp.num > 0) {
+        const r = fp.num / fi.num;
+        pppRatios.push([lbl, r, fp.tag]);
+        if (r < 10 || r > 40) {
+          addFinding(out, "T1-GHG-PHYSICS", "PPP_FACTOR_OUT_OF_RANGE", (r < 1 || r > 100) ? "high" : "medium", ctx, fp.tag, r, 20.4,
+            `[${period}] ${lbl} PPP/INR ratio=${fmt(r)} (expected ~18-25 INR per intl $ PPP)`);
+        }
+      }
+    }
+    if (pppRatios.length >= 2) {
+      const vals = pppRatios.map(x => x[1]);
+      const mn = Math.min(...vals), mx = Math.max(...vals);
+      if (mx > 0 && (mx - mn) / mx > 0.10) {
+        addFinding(out, "T1-GHG-PHYSICS", "PPP_CROSS_TABLE_DISAGREEMENT", "medium", ctx, pppRatios[0][2], mx, mn,
+          `[${period}] PPP ratios disagree >10%: ${pppRatios.map(x => `${x[0]}=${fmt(x[1])}`).join(", ")}`);
+      }
+    }
+
+    // 5. T1-DENOM-SCALE (v0.2.0)
+    if (rev && rev.num > 0) {
+      const specs = [
+        ["energy", eTot ? eTot.num : null, eInt],
+        ["water", wCons ? wCons.num : null, wInt],
+        ["waste", wGen ? wGen.num : null, wstInt],
+        ["ghg_s12", (s1 && s2) ? (s1.num + s2.num) : null, s12Int],
+        ["ghg_s3", s3 ? s3.num : null, s3Int]
+      ];
+      const mismatched = [];
+      for (const [lbl, numVal, iFact] of specs) {
+        if (numVal === null || numVal <= 0 || !iFact || iFact.num <= 0) continue;
+        const exp = numVal / rev.num;
+        const rd = relDiff(iFact.num, exp);
+        if (rd > 0.05) mismatched.push([lbl, iFact.num / exp, rd]);
+      }
+      if (mismatched.length >= 2) {
+        const rs = mismatched.map(x => x[1]);
+        const mn = Math.min(...rs), mx = Math.max(...rs);
+        if (mx > 0 && (mx - mn) / mx <= 0.05) {
+          const sorted = [...rs].sort((a, b) => a - b);
+          const mid = Math.floor(sorted.length / 2);
+          const med = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+          const [rc, isPow10] = classifyRootCause(med);
+          const maxRd = Math.max(...mismatched.map(x => x[2]));
+          addFinding(out, "T1-DENOM-SCALE", "UNIFORM_TURNOVER_DENOMINATOR_MISMATCH", (isPow10 || maxRd >= 0.25) ? "high" : "medium",
+            ctx, "Turnover", med, 1.0,
+            `[${period}] ${mismatched.length} tables uniformly off by ${fmt(med)}x (${rc})`,
+            { period, root_cause: rc, median_ratio: med, table_count: mismatched.length });
+        }
+      }
+    }
+  }
+
+  // 6. T1-SCALE-UNIT (CY)
+  if (pf.cy) {
+    const rateRe = /(Percentage|Proportion|ReturnToWorkRate|RetentionRate|TurnoverRate|RateOf|Rate$)/;
+    const exclRe = /(LTIFR|LostTime|FrequencyRate|InjuryRate|FatalityRate|TurnoverRate|Growth|Change|Intensity|Ratio|Multiplier|Median|GreenCredits|Generated)/i;
+    const bounded = pf.facts.filter(f => {
+      if (f.contextId !== pf.cy || !f.isMain || f.num === null) return false;
+      if (f.unitRef && !f.unitRef.toLowerCase().includes("pure") && !f.unitMeasures.some(m => m.toLowerCase().includes("pure"))) return false;
+      return rateRe.test(f.tag) && !exclRe.test(f.tag);
+    });
+    for (const f of bounded) {
+      if (f.num > 100.5) addFinding(out, "T1-SCALE-UNIT", "IMPOSSIBLE_SHARE_GT_100", "high", pf.cy, f.tag, f.num, 100, `[CY] ${f.tag}=${f.num} exceeds 100%`);
+    }
+    const fracs = bounded.filter(f => f.num > 0 && f.num < 0.999);
+    const pcts = bounded.filter(f => f.num > 1.5 && f.num <= 100.0);
+    if (fracs.length && pcts.length) {
+      addFinding(out, "T1-SCALE-UNIT", "PURE_UNIT_SCALE_CONTRADICTION", "medium", pf.cy, pcts[0].tag, pcts[0].num, fracs[0].num,
+        `[CY] mixes fraction (${fracs[0].tag}=${fracs[0].num}) and % (${pcts[0].tag}=${pcts[0].num})`);
+    }
+    const ren = pf.mainNum("TotalEnergyConsumedFromRenewableSources", "CY");
+    const tot = pf.mainNum("TotalEnergyConsumedFromRenewableAndNonRenewableSources", "CY");
+    if (ren && tot && tot.num > 0 && ren.num > tot.num * 1.01) {
+      addFinding(out, "T1-SCALE-UNIT", "IMPOSSIBLE_SHARE_GT_100", "high", pf.cy, ren.tag, ren.num, tot.num,
+        `[CY] renewable=${fmt(ren.num)} GJ > total=${fmt(tot.num)} GJ`);
+    }
+  }
+
+  // 7. T1-VINTAGE-DRIFT (optional prior filing)
+  if (priorPf && pf.py && priorPf.cy) {
+    const tracked = [
+      ["TotalEnergyConsumedFromRenewableAndNonRenewableSources", "GJ"],
+      ["TotalVolumeOfWaterConsumption", "kL"],
+      ["TotalWasteGenerated", "t"],
+      ["TotalScope1Emissions", "tCO2e"],
+      ["TotalScope2Emissions", "tCO2e"],
+      ["Turnover", "INR"]
+    ];
+    for (const [tag, u] of tracked) {
+      const rest = pf.mainNum(tag, "PY");
+      const orig = priorPf.mainNum(tag, "CY");
+      if (!rest || !orig || (rest.num === 0 && orig.num === 0)) continue;
+      const rd = relDiff(rest.num, orig.num);
+      if (rd > 0.05) {
+        const ratio = orig.num !== 0 ? rest.num / orig.num : Infinity;
+        const sev = (ratio >= 10 || (ratio > 0 && ratio <= 0.1) || orig.num === 0) ? "high" : rd >= 0.2 ? "medium" : "low";
+        addFinding(out, "T1-VINTAGE-DRIFT", "SILENT_RESTATEMENT", sev, pf.py, tag, rest.num, orig.num,
+          `${tag}: FY_t PY=${fmt(rest.num)} ${u} vs FY_t-1 CY=${fmt(orig.num)} ${u} (diff=${(rd * 100).toFixed(1)}%)`);
+      }
+    }
+  }
+  return out;
+}
+
+function makeSampleXml(withErrors) {
+  const turnover = 10000000000;
+  const mult = withErrors ? 1e7 : 1;
+  const wd = 100000;
+  const wCons = withErrors ? 125000 : 80000;
+  const s1 = withErrors ? 250000 : 1500;
+  const s2 = 6000;
+  const eTot = 73000;
+  const wGen = 1000;
+  const eInt = (eTot / turnover) * mult;
+  const wInt = (wCons / turnover) * mult;
+  const wstInt = (wGen / turnover) * mult;
+  const s12Int = ((s1 + s2) / turnover) * mult;
+  const ppp = withErrors ? 2.03 : 20.34;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:in-capmkt="https://www.sebi.gov.in/xbrl/in-capmkt">
+  <xbrli:context id="DCYMain"><xbrli:period><xbrli:startDate>2025-04-01</xbrli:startDate><xbrli:endDate>2026-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+  <xbrli:context id="DPYMain"><xbrli:period><xbrli:startDate>2024-04-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+  <xbrli:unit id="INR"><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="pure"><xbrli:measure>xbrli:pure</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="GJ"><xbrli:measure>Non-SI:GJ</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="kL"><xbrli:measure>in-capmkt-types:kl</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="t"><xbrli:measure>Non-SI:t</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="tCO2e"><xbrli:measure>Non-SI:MtCO2e</xbrli:measure></xbrli:unit>
+  <in-capmkt:AssuranceSubTypeForDetailsOfTotalEnergyConsumptionInJoulesOrMultiplesAndEnergyIntensity contextRef="DCYMain">Reasonable</in-capmkt:AssuranceSubTypeForDetailsOfTotalEnergyConsumptionInJoulesOrMultiplesAndEnergyIntensity>
+  <in-capmkt:Turnover contextRef="DCYMain" unitRef="INR">${turnover}</in-capmkt:Turnover>
+  <in-capmkt:TotalEnergyConsumedFromRenewableSources contextRef="DCYMain" unitRef="GJ">13000</in-capmkt:TotalEnergyConsumedFromRenewableSources>
+  <in-capmkt:TotalEnergyConsumedFromNonRenewableSources contextRef="DCYMain" unitRef="GJ">60000</in-capmkt:TotalEnergyConsumedFromNonRenewableSources>
+  <in-capmkt:TotalEnergyConsumedFromRenewableAndNonRenewableSources contextRef="DCYMain" unitRef="GJ">${eTot}</in-capmkt:TotalEnergyConsumedFromRenewableAndNonRenewableSources>
+  <in-capmkt:EnergyIntensityPerRupeeOfTurnover contextRef="DCYMain" unitRef="GJ">${eInt}</in-capmkt:EnergyIntensityPerRupeeOfTurnover>
+  <in-capmkt:EnergyIntensityPerRupeeOfTurnoverAdjustingForPurchasingPowerParity contextRef="DCYMain" unitRef="GJ">${eInt * ppp}</in-capmkt:EnergyIntensityPerRupeeOfTurnoverAdjustingForPurchasingPowerParity>
+  <in-capmkt:TotalVolumeOfWaterWithdrawal contextRef="DCYMain" unitRef="kL">${wd}</in-capmkt:TotalVolumeOfWaterWithdrawal>
+  <in-capmkt:TotalVolumeOfWaterConsumption contextRef="DCYMain" unitRef="kL">${wCons}</in-capmkt:TotalVolumeOfWaterConsumption>
+  <in-capmkt:WaterIntensityPerRupeeOfTurnover contextRef="DCYMain" unitRef="kL">${wInt}</in-capmkt:WaterIntensityPerRupeeOfTurnover>
+  <in-capmkt:TotalWasteGenerated contextRef="DCYMain" unitRef="t">${wGen}</in-capmkt:TotalWasteGenerated>
+  <in-capmkt:WasteIntensityPerRupeeOfTurnover contextRef="DCYMain" unitRef="t">${wstInt}</in-capmkt:WasteIntensityPerRupeeOfTurnover>
+  <in-capmkt:TotalScope1Emissions contextRef="DCYMain" unitRef="tCO2e">${s1}</in-capmkt:TotalScope1Emissions>
+  <in-capmkt:TotalScope2Emissions contextRef="DCYMain" unitRef="tCO2e">${s2}</in-capmkt:TotalScope2Emissions>
+  <in-capmkt:TotalScope1AndScope2EmissionsIntensityPerRupeeOfTurnover contextRef="DCYMain" unitRef="tCO2e">${s12Int}</in-capmkt:TotalScope1AndScope2EmissionsIntensityPerRupeeOfTurnover>
+  <in-capmkt:PercentageOfContributionOfExportsInTheTotalTurnoverOfTheEntity contextRef="DCYMain" unitRef="pure">${withErrors ? 0.35 : 35}</in-capmkt:PercentageOfContributionOfExportsInTheTotalTurnoverOfTheEntity>
+  <in-capmkt:ReturnToWorkRatePermanentEmployeesThatTookParentalLeave contextRef="DCYMain" unitRef="pure">92</in-capmkt:ReturnToWorkRatePermanentEmployeesThatTookParentalLeave>
+</xbrli:xbrl>`;
+}
+
+let lastReport = null;
+const cyInput = document.getElementById("cyFile");
+const pyInput = document.getElementById("pyFile");
+const runBtn = document.getElementById("runBtn");
+const dlBtn = document.getElementById("dlBtn");
+const statusTxt = document.getElementById("statusTxt");
+
+cyInput.addEventListener("change", () => {
+  runBtn.disabled = !cyInput.files.length;
+  statusTxt.textContent = cyInput.files.length ? cyInput.files[0].name : "";
+});
+
+function renderReport(pf, findings) {
+  lastReport = {
+    tool: "esg-lint-browser",
+    version: "0.2.0",
+    label: pf.label,
+    assurance_tier: pf.assurance,
+    cy_context_id: pf.cy,
+    py_context_id: pf.py,
+    fact_count: pf.factCount,
+    finding_count: findings.length,
+    findings
+  };
+  dlBtn.disabled = false;
+  document.getElementById("resultsPanel").classList.remove("hidden");
+
+  const hi = findings.filter(f => f.severity === "high").length;
+  const md = findings.filter(f => f.severity === "medium").length;
+  const lo = findings.filter(f => f.severity === "low").length;
+  document.getElementById("kpiStrip").innerHTML = [
+    ["Assurance Tier", pf.assurance],
+    ["Contexts", `${pf.cy || "—"} / ${pf.py || "—"}`],
+    ["Facts Parsed", pf.factCount],
+    ["Total Findings", findings.length],
+    ["High / Med / Low", `${hi} / ${md} / ${lo}`]
+  ].map(([k, v]) => `<div class="kpi"><div class="k-label">${k}</div><div class="k-val">${v}</div></div>`).join("");
+
+  const denomHits = findings.filter(f => f.detector_id === "T1-DENOM-SCALE");
+  const diagBox = document.getElementById("diagBox");
+  if (denomHits.length) {
+    diagBox.classList.remove("hidden");
+    diagBox.innerHTML = "<strong>Root-Cause Diagnosis:</strong> " + denomHits.map(h =>
+      `[${h.details.period}] <code>${h.details.root_cause}</code> (median ratio ${fmt(h.details.median_ratio)}x across ${h.details.table_count} tables)`
+    ).join("; ");
+  } else {
+    diagBox.classList.add("hidden");
+  }
+
+  const cleanBox = document.getElementById("cleanBox");
+  const ctrl = document.getElementById("findingsControls");
+  if (!findings.length) {
+    cleanBox.classList.remove("hidden");
+    ctrl.classList.add("hidden");
+  } else {
+    cleanBox.classList.add("hidden");
+    ctrl.classList.remove("hidden");
+    renderTable();
+  }
+}
+
+function renderTable() {
+  if (!lastReport) return;
+  const sev = document.getElementById("sevFilter").value;
+  const det = document.getElementById("detFilter").value;
+  const rows = lastReport.findings.filter(f => (!sev || f.severity === sev) && (!det || f.detector_id === det));
+  document.getElementById("filteredCount").textContent = `Showing ${rows.length} of ${lastReport.findings.length}`;
+  document.getElementById("findingsBody").innerHTML = rows.map(f => `
+    <tr>
+      <td><span class="badge sev-${f.severity}">${f.severity}</span></td>
+      <td class="mono">${f.detector_id}</td>
+      <td class="mono">${f.rule_code}</td>
+      <td class="mono">${f.context_id}</td>
+      <td class="mono" style="word-break:break-word;">${f.tag}</td>
+      <td class="mono">${fmt(f.reported_value)} vs ${fmt(f.expected_value)}</td>
+      <td>${f.evidence_snippet}</td>
+    </tr>`).join("");
+}
+
+document.getElementById("sevFilter").addEventListener("change", renderTable);
+document.getElementById("detFilter").addEventListener("change", renderTable);
+
+runBtn.addEventListener("click", async () => {
+  try {
+    const cyText = await cyInput.files[0].text();
+    const pf = parseXbrl(cyText, cyInput.files[0].name);
+    let priorPf = null;
+    if (pyInput.files.length) {
+      priorPf = parseXbrl(await pyInput.files[0].text(), pyInput.files[0].name);
+    }
+    const findings = runChecks(pf, priorPf);
+    statusTxt.textContent = `Checked ${pf.label} locally`;
+    renderReport(pf, findings);
+  } catch (err) {
+    statusTxt.textContent = "Error: " + err.message;
+  }
+});
+
+document.getElementById("demoCleanBtn").addEventListener("click", () => {
+  const pf = parseXbrl(makeSampleXml(false), "synthetic_clean_sample.xml");
+  statusTxt.textContent = "Loaded synthetic clean sample";
+  renderReport(pf, runChecks(pf, null));
+});
+
+document.getElementById("demoErrBtn").addEventListener("click", () => {
+  const pf = parseXbrl(makeSampleXml(true), "synthetic_planted_errors_sample.xml");
+  statusTxt.textContent = "Loaded synthetic planted-error sample";
+  renderReport(pf, runChecks(pf, null));
+});
+
+dlBtn.addEventListener("click", () => {
+  if (!lastReport) return;
+  const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "esg_lint_report.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

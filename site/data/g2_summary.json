@@ -1,0 +1,938 @@
+{
+  "boundary_stratified": [
+    {
+      "alt_turnover_denom": {
+        "ci_high": 0.3347,
+        "ci_low": 0.217,
+        "k": 59,
+        "n": 217,
+        "rate": 0.2719,
+        "s6_status": "OK_N_GE_200"
+      },
+      "any_signal": {
+        "ci_high": 0.9092,
+        "ci_low": 0.8198,
+        "k": 189,
+        "n": 217,
+        "rate": 0.871,
+        "s6_status": "OK_N_GE_200"
+      },
+      "boundary": "consolidated",
+      "denom_scale": {
+        "ci_high": 0.3826,
+        "ci_low": 0.2596,
+        "k": 69,
+        "n": 217,
+        "rate": 0.318,
+        "s6_status": "OK_N_GE_200"
+      },
+      "n": 217,
+      "non_ppp_any_signal": {
+        "ci_high": 0.8165,
+        "ci_low": 0.7043,
+        "k": 166,
+        "n": 217,
+        "rate": 0.765,
+        "s6_status": "OK_N_GE_200"
+      },
+      "s6_status": "OK_N_GE_200",
+      "waste_mass_balance": {
+        "ci_high": 0.1109,
+        "ci_low": 0.0423,
+        "k": 15,
+        "n": 217,
+        "rate": 0.0691,
+        "s6_status": "OK_N_GE_200"
+      },
+      "water_cons_gt_wd": {
+        "ci_high": 0.0769,
+        "ci_low": 0.022,
+        "k": 9,
+        "n": 217,
+        "rate": 0.0415,
+        "s6_status": "OK_N_GE_200"
+      }
+    },
+    {
+      "alt_turnover_denom": {
+        "ci_high": 0.1169,
+        "ci_low": 0.0806,
+        "k": 100,
+        "n": 1028,
+        "rate": 0.0973,
+        "s6_status": "OK_N_GE_200"
+      },
+      "any_signal": {
+        "ci_high": 0.857,
+        "ci_low": 0.8117,
+        "k": 859,
+        "n": 1028,
+        "rate": 0.8356,
+        "s6_status": "OK_N_GE_200"
+      },
+      "boundary": "standalone",
+      "denom_scale": {
+        "ci_high": 0.2249,
+        "ci_low": 0.1761,
+        "k": 205,
+        "n": 1028,
+        "rate": 0.1994,
+        "s6_status": "OK_N_GE_200"
+      },
+      "n": 1028,
+      "non_ppp_any_signal": {
+        "ci_high": 0.7153,
+        "ci_low": 0.6588,
+        "k": 707,
+        "n": 1028,
+        "rate": 0.6877,
+        "s6_status": "OK_N_GE_200"
+      },
+      "s6_status": "OK_N_GE_200",
+      "waste_mass_balance": {
+        "ci_high": 0.1138,
+        "ci_low": 0.078,
+        "k": 97,
+        "n": 1028,
+        "rate": 0.0944,
+        "s6_status": "OK_N_GE_200"
+      },
+      "water_cons_gt_wd": {
+        "ci_high": 0.0548,
+        "ci_low": 0.0304,
+        "k": 42,
+        "n": 1028,
+        "rate": 0.0409,
+        "s6_status": "OK_N_GE_200"
+      }
+    }
+  ],
+  "by_rule": [
+    {
+      "count": 274,
+      "rule": "T1-DENOM-SCALE:UNIFORM_TURNOVER_DENOMINATOR_MISMATCH"
+    },
+    {
+      "count": 339,
+      "rule": "T1-ENERGY-ARITH:ENERGY_INTENSITY_MISMATCH"
+    },
+    {
+      "count": 330,
+      "rule": "T1-GHG-PHYSICS:GHG_ENERGY_EF_IMPOSSIBLE"
+    },
+    {
+      "count": 312,
+      "rule": "T1-GHG-PHYSICS:GHG_INTENSITY_MISMATCH"
+    },
+    {
+      "count": 248,
+      "rule": "T1-GHG-PHYSICS:GHG_SCOPE3_INTENSITY_MISMATCH"
+    },
+    {
+      "count": 726,
+      "rule": "T1-GHG-PHYSICS:PPP_CROSS_TABLE_DISAGREEMENT"
+    },
+    {
+      "count": 3452,
+      "rule": "T1-GHG-PHYSICS:PPP_FACTOR_OUT_OF_RANGE"
+    },
+    {
+      "count": 17,
+      "rule": "T1-SCALE-UNIT:PURE_UNIT_SCALE_CONTRADICTION"
+    },
+    {
+      "count": 727,
+      "rule": "T1-VINTAGE-DRIFT:SILENT_RESTATEMENT"
+    },
+    {
+      "count": 3,
+      "rule": "T1-WASTE-MASS:WASTE_DISPOSED_SUM_MISMATCH"
+    },
+    {
+      "count": 356,
+      "rule": "T1-WASTE-MASS:WASTE_INTENSITY_MISMATCH"
+    },
+    {
+      "count": 146,
+      "rule": "T1-WASTE-MASS:WASTE_MASS_BALANCE_VIOLATION"
+    },
+    {
+      "count": 66,
+      "rule": "T1-WATER-MASS:WATER_CONSUMPTION_EXCEEDS_WITHDRAWAL"
+    },
+    {
+      "count": 20,
+      "rule": "T1-WATER-MASS:WATER_DISCHARGE_EXCEEDS_WITHDRAWAL"
+    },
+    {
+      "count": 318,
+      "rule": "T1-WATER-MASS:WATER_INTENSITY_MISMATCH"
+    }
+  ],
+  "comparators": [
+    {
+      "jurisdiction": "US",
+      "note": "AAPL FY26 $478.8B, MSFT FY26 $331.8B, XOM FY25 $332.2B",
+      "source": "sec_edgar_us",
+      "status": "ok"
+    },
+    {
+      "jurisdiction": "US",
+      "note": "Facility/year dimension endpoint verified (deduplicated)",
+      "source": "epa_ghgrp_us",
+      "status": "ok"
+    },
+    {
+      "jurisdiction": "EU",
+      "note": "TLS timeout to filings.xbrl.org from orch",
+      "source": "xbrl_eu_esrs",
+      "status": "pending_egress"
+    }
+  ],
+  "denominator": {
+    "fy24_25_pairs_checked": 1150,
+    "fy24_25_pairs_with_drift": 415,
+    "fy25_26_index": 1248,
+    "fy25_26_no_signal": 273,
+    "fy25_26_not_screened": {
+      "corrupt_xml": 1,
+      "fetch_blocked": 2
+    },
+    "fy25_26_screened": 1245,
+    "fy25_26_with_signals": 972,
+    "missing_turnover_n": 4,
+    "severity_counts": {
+      "high": 5182,
+      "low": 163,
+      "medium": 1989
+    },
+    "total_findings": 7334,
+    "valid_turnover_n": 1241
+  },
+  "detector_versions": {
+    "T1-DENOM-SCALE": "0.2.0",
+    "T1-ENERGY-ARITH": "0.1.0",
+    "T1-GHG-PHYSICS": "0.2.0",
+    "T1-SCALE-UNIT": "0.1.1",
+    "T1-VINTAGE-DRIFT": "0.1.0",
+    "T1-WASTE-MASS": "0.1.1",
+    "T1-WATER-MASS": "0.1.1"
+  },
+  "generated_date": "2026-12-24",
+  "h1_half_x_assurance": [
+    {
+      "any_signal": {
+        "ci_high": null,
+        "ci_low": null,
+        "k": 167,
+        "n": 197,
+        "rate": null,
+        "s6_status": "BELOW_N200_COUNTS_ONLY"
+      },
+      "assurance_tier": "none",
+      "denom_scale": {
+        "ci_high": null,
+        "ci_low": null,
+        "k": 30,
+        "n": 197,
+        "rate": null,
+        "s6_status": "BELOW_N200_COUNTS_ONLY"
+      },
+      "ghg_ef_impossible": {
+        "ci_high": null,
+        "ci_low": null,
+        "k": 28,
+        "n": 197,
+        "rate": null,
+        "s6_status": "BELOW_N200_COUNTS_ONLY"
+      },
+      "half": "above_median",
+      "n": 197,
+      "non_ppp_any_signal": {
+        "ci_high": null,
+        "ci_low": null,
+        "k": 128,
+        "n": 197,
+        "rate": null,
+        "s6_status": "BELOW_N200_COUNTS_ONLY"
+      }
+    },
+    {
+      "any_signal": {
+        "ci_high": 0.8849,
+        "ci_low": 0.7943,
+        "k": 207,
+        "n": 245,
+        "rate": 0.8449,
+        "s6_status": "OK_N_GE_200"
+      },
+      "assurance_tier": "reasonable",
+      "denom_scale": {
+        "ci_high": 0.2501,
+        "ci_low": 0.1511,
+        "k": 48,
+        "n": 245,
+        "rate": 0.1959,
+        "s6_status": "OK_N_GE_200"
+      },
+      "ghg_ef_impossible": {
+        "ci_high": 0.1556,
+        "ci_low": 0.0769,
+        "k": 27,
+        "n": 245,
+        "rate": 0.1102,
+        "s6_status": "OK_N_GE_200"
+      },
+      "half": "above_median",
+      "n": 245,
+      "non_ppp_any_signal": {
+        "ci_high": 0.7748,
+        "ci_low": 0.6633,
+        "k": 177,
+        "n": 245,
+        "rate": 0.7224,
+        "s6_status": "OK_N_GE_200"
+      }
+    },
+    {
+      "any_signal": {
+        "ci_high": 0.8536,
+        "ci_low": 0.7845,
+        "k": 387,
+        "n": 471,
+        "rate": 0.8217,
+        "s6_status": "OK_N_GE_200"
+      },
+      "assurance_tier": "none",
+      "denom_scale": {
+        "ci_high": 0.256,
+        "ci_low": 0.1817,
+        "k": 102,
+        "n": 471,
+        "rate": 0.2166,
+        "s6_status": "OK_N_GE_200"
+      },
+      "ghg_ef_impossible": {
+        "ci_high": 0.1882,
+        "ci_low": 0.1232,
+        "k": 72,
+        "n": 471,
+        "rate": 0.1529,
+        "s6_status": "OK_N_GE_200"
+      },
+      "half": "below_median",
+      "n": 471,
+      "non_ppp_any_signal": {
+        "ci_high": 0.724,
+        "ci_low": 0.6403,
+        "k": 322,
+        "n": 471,
+        "rate": 0.6837,
+        "s6_status": "OK_N_GE_200"
+      }
+    },
+    {
+      "any_signal": {
+        "ci_high": null,
+        "ci_low": null,
+        "k": 68,
+        "n": 80,
+        "rate": null,
+        "s6_status": "BELOW_N200_COUNTS_ONLY"
+      },
+      "assurance_tier": "reasonable",
+      "denom_scale": {
+        "ci_high": null,
+        "ci_low": null,
+        "k": 33,
+        "n": 80,
+        "rate": null,
+        "s6_status": "BELOW_N200_COUNTS_ONLY"
+      },
+      "ghg_ef_impossible": {
+        "ci_high": null,
+        "ci_low": null,
+        "k": 8,
+        "n": 80,
+        "rate": null,
+        "s6_status": "BELOW_N200_COUNTS_ONLY"
+      },
+      "half": "below_median",
+      "n": 80,
+      "non_ppp_any_signal": {
+        "ci_high": null,
+        "ci_low": null,
+        "k": 59,
+        "n": 80,
+        "rate": null,
+        "s6_status": "BELOW_N200_COUNTS_ONLY"
+      }
+    }
+  ],
+  "h1_overall": [
+    {
+      "assurance_tier": "limited",
+      "ci_high": null,
+      "ci_low": null,
+      "comparator": "all_other_tiers",
+      "k": 67,
+      "n": 79,
+      "rate": null,
+      "s6_status": "BELOW_N200_COUNTS_ONLY"
+    },
+    {
+      "assurance_tier": "mixed",
+      "ci_high": null,
+      "ci_low": null,
+      "comparator": "all_other_tiers",
+      "k": 131,
+      "n": 148,
+      "rate": null,
+      "s6_status": "BELOW_N200_COUNTS_ONLY"
+    },
+    {
+      "assurance_tier": "none",
+      "ci_high": 0.8527,
+      "ci_low": 0.7954,
+      "comparator": "all_other_tiers",
+      "k": 555,
+      "n": 672,
+      "rate": 0.8259,
+      "s6_status": "OK_N_GE_200"
+    },
+    {
+      "assurance_tier": "reasonable",
+      "ci_high": 0.8813,
+      "ci_low": 0.8029,
+      "comparator": "all_other_tiers",
+      "k": 275,
+      "n": 325,
+      "rate": 0.8462,
+      "s6_status": "OK_N_GE_200"
+    },
+    {
+      "assurance_tier": "unknown",
+      "ci_high": null,
+      "ci_low": null,
+      "comparator": "all_other_tiers",
+      "k": 20,
+      "n": 21,
+      "rate": null,
+      "s6_status": "BELOW_N200_COUNTS_ONLY"
+    }
+  ],
+  "h1_per_rule": [
+    {
+      "rule": "ANY_SIGNAL",
+      "tiers": {
+        "none": {
+          "ci_high": 0.8527,
+          "ci_low": 0.7954,
+          "k": 555,
+          "n": 672,
+          "rate": 0.8259,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.8813,
+          "ci_low": 0.8029,
+          "k": 275,
+          "n": 325,
+          "rate": 0.8462,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "NON_PPP_ANY_SIGNAL",
+      "tiers": {
+        "none": {
+          "ci_high": 0.7056,
+          "ci_low": 0.6347,
+          "k": 451,
+          "n": 672,
+          "rate": 0.6711,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.7718,
+          "ci_low": 0.6752,
+          "k": 236,
+          "n": 325,
+          "rate": 0.7262,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "UNIFORM_TURNOVER_DENOMINATOR_MISMATCH",
+      "tiers": {
+        "none": {
+          "ci_high": 0.2282,
+          "ci_low": 0.1682,
+          "k": 132,
+          "n": 672,
+          "rate": 0.1964,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.299,
+          "ci_low": 0.2053,
+          "k": 81,
+          "n": 325,
+          "rate": 0.2492,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "PPP_FACTOR_OUT_OF_RANGE",
+      "tiers": {
+        "none": {
+          "ci_high": 0.5184,
+          "ci_low": 0.4431,
+          "k": 323,
+          "n": 672,
+          "rate": 0.4807,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.5738,
+          "ci_low": 0.4658,
+          "k": 169,
+          "n": 325,
+          "rate": 0.52,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "PPP_CROSS_TABLE_DISAGREEMENT",
+      "tiers": {
+        "none": {
+          "ci_high": 0.3789,
+          "ci_low": 0.3074,
+          "k": 230,
+          "n": 672,
+          "rate": 0.3423,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.451,
+          "ci_low": 0.3452,
+          "k": 129,
+          "n": 325,
+          "rate": 0.3969,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "GHG_ENERGY_EF_IMPOSSIBLE",
+      "tiers": {
+        "none": {
+          "ci_high": 0.1793,
+          "ci_low": 0.1253,
+          "k": 101,
+          "n": 672,
+          "rate": 0.1503,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.1461,
+          "ci_low": 0.0785,
+          "k": 35,
+          "n": 325,
+          "rate": 0.1077,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "WASTE_MASS_BALANCE_VIOLATION",
+      "tiers": {
+        "none": {
+          "ci_high": 0.1231,
+          "ci_low": 0.0779,
+          "k": 66,
+          "n": 672,
+          "rate": 0.0982,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.1217,
+          "ci_low": 0.0603,
+          "k": 28,
+          "n": 325,
+          "rate": 0.0862,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "WATER_CONSUMPTION_EXCEEDS_WITHDRAWAL",
+      "tiers": {
+        "none": {
+          "ci_high": 0.0543,
+          "ci_low": 0.0253,
+          "k": 25,
+          "n": 672,
+          "rate": 0.0372,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.0672,
+          "ci_low": 0.0235,
+          "k": 13,
+          "n": 325,
+          "rate": 0.04,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "WATER_DISCHARGE_EXCEEDS_WITHDRAWAL",
+      "tiers": {
+        "none": {
+          "ci_high": 0.0272,
+          "ci_low": 0.0081,
+          "k": 10,
+          "n": 672,
+          "rate": 0.0149,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.0172,
+          "ci_low": 0.0005,
+          "k": 1,
+          "n": 325,
+          "rate": 0.0031,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "PURE_UNIT_SCALE_CONTRADICTION",
+      "tiers": {
+        "none": {
+          "ci_high": 0.0213,
+          "ci_low": 0.0051,
+          "k": 7,
+          "n": 672,
+          "rate": 0.0104,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.0355,
+          "ci_low": 0.0066,
+          "k": 5,
+          "n": 325,
+          "rate": 0.0154,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    },
+    {
+      "rule": "SILENT_RESTATEMENT",
+      "tiers": {
+        "none": {
+          "ci_high": 0.3698,
+          "ci_low": 0.2987,
+          "k": 224,
+          "n": 672,
+          "rate": 0.3333,
+          "s6_status": "OK_N_GE_200"
+        },
+        "reasonable": {
+          "ci_high": 0.3821,
+          "ci_low": 0.2804,
+          "k": 107,
+          "n": 325,
+          "rate": 0.3292,
+          "s6_status": "OK_N_GE_200"
+        }
+      }
+    }
+  ],
+  "h1_turnover_quartiles": [
+    {
+      "any_signal": {
+        "ci_high": 0.8611,
+        "ci_low": 0.7762,
+        "k": 255,
+        "n": 310,
+        "rate": 0.8226,
+        "s6_status": "OK_N_GE_200"
+      },
+      "denom_scale": {
+        "ci_high": 0.426,
+        "ci_low": 0.3191,
+        "k": 115,
+        "n": 310,
+        "rate": 0.371,
+        "s6_status": "OK_N_GE_200"
+      },
+      "ghg_ef_impossible": {
+        "ci_high": 0.1923,
+        "ci_low": 0.1131,
+        "k": 46,
+        "n": 310,
+        "rate": 0.1484,
+        "s6_status": "OK_N_GE_200"
+      },
+      "n": 310,
+      "non_ppp_any_signal": {
+        "ci_high": 0.7725,
+        "ci_low": 0.6736,
+        "k": 225,
+        "n": 310,
+        "rate": 0.7258,
+        "s6_status": "OK_N_GE_200"
+      },
+      "stratum": "Q1_smallest",
+      "turnover_range_inr_cr": "0.0\u2013516.3"
+    },
+    {
+      "any_signal": {
+        "ci_high": 0.8812,
+        "ci_low": 0.8007,
+        "k": 262,
+        "n": 310,
+        "rate": 0.8452,
+        "s6_status": "OK_N_GE_200"
+      },
+      "denom_scale": {
+        "ci_high": 0.1887,
+        "ci_low": 0.1103,
+        "k": 45,
+        "n": 310,
+        "rate": 0.1452,
+        "s6_status": "OK_N_GE_200"
+      },
+      "ghg_ef_impossible": {
+        "ci_high": 0.1923,
+        "ci_low": 0.1131,
+        "k": 46,
+        "n": 310,
+        "rate": 0.1484,
+        "s6_status": "OK_N_GE_200"
+      },
+      "n": 310,
+      "non_ppp_any_signal": {
+        "ci_high": 0.7301,
+        "ci_low": 0.6268,
+        "k": 211,
+        "n": 310,
+        "rate": 0.6806,
+        "s6_status": "OK_N_GE_200"
+      },
+      "stratum": "Q2_lower_mid",
+      "turnover_range_inr_cr": "518.0\u20131900.3"
+    },
+    {
+      "any_signal": {
+        "ci_high": 0.8954,
+        "ci_low": 0.8184,
+        "k": 267,
+        "n": 310,
+        "rate": 0.8613,
+        "s6_status": "OK_N_GE_200"
+      },
+      "denom_scale": {
+        "ci_high": 0.2308,
+        "ci_low": 0.1447,
+        "k": 57,
+        "n": 310,
+        "rate": 0.1839,
+        "s6_status": "OK_N_GE_200"
+      },
+      "ghg_ef_impossible": {
+        "ci_high": 0.1958,
+        "ci_low": 0.116,
+        "k": 47,
+        "n": 310,
+        "rate": 0.1516,
+        "s6_status": "OK_N_GE_200"
+      },
+      "n": 310,
+      "non_ppp_any_signal": {
+        "ci_high": 0.7331,
+        "ci_low": 0.6301,
+        "k": 212,
+        "n": 310,
+        "rate": 0.6839,
+        "s6_status": "OK_N_GE_200"
+      },
+      "stratum": "Q3_upper_mid",
+      "turnover_range_inr_cr": "1907.2\u20135361.4"
+    },
+    {
+      "any_signal": {
+        "ci_high": 0.8816,
+        "ci_low": 0.8013,
+        "k": 263,
+        "n": 311,
+        "rate": 0.8457,
+        "s6_status": "OK_N_GE_200"
+      },
+      "denom_scale": {
+        "ci_high": 0.2301,
+        "ci_low": 0.1442,
+        "k": 57,
+        "n": 311,
+        "rate": 0.1833,
+        "s6_status": "OK_N_GE_200"
+      },
+      "ghg_ef_impossible": {
+        "ci_high": 0.1416,
+        "ci_low": 0.0738,
+        "k": 32,
+        "n": 311,
+        "rate": 0.1029,
+        "s6_status": "OK_N_GE_200"
+      },
+      "n": 311,
+      "non_ppp_any_signal": {
+        "ci_high": 0.7672,
+        "ci_low": 0.6679,
+        "k": 224,
+        "n": 311,
+        "rate": 0.7203,
+        "s6_status": "OK_N_GE_200"
+      },
+      "stratum": "Q4_largest",
+      "turnover_range_inr_cr": "5367.7\u20131053764.3"
+    }
+  ],
+  "h2_denom_scale": {
+    "root_causes": [
+      {
+        "code": "ALT_TURNOVER_DENOMINATOR",
+        "count": 159
+      },
+      {
+        "code": "CRORES_VS_INR_1E7",
+        "count": 38
+      },
+      {
+        "code": "LAKHS_VS_INR_1E5",
+        "count": 21
+      },
+      {
+        "code": "MILLIONS_VS_INR_1E6",
+        "count": 13
+      },
+      {
+        "code": "TURNOVER_IN_CRORES_1E-7",
+        "count": 26
+      },
+      {
+        "code": "TURNOVER_IN_LAKHS_1E-5",
+        "count": 17
+      }
+    ],
+    "summary": {
+      "ci_high": 0.2439,
+      "ci_low": 0.1979,
+      "k": 274,
+      "n": 1245,
+      "rate": 0.2201,
+      "s6_status": "OK_N_GE_200"
+    }
+  },
+  "h2_energy_ppp": {
+    "buckets": [
+      {
+        "bucket": "<0.1",
+        "filings": 22
+      },
+      {
+        "bucket": "0.1-10",
+        "filings": 109
+      },
+      {
+        "bucket": "10-15",
+        "filings": 3
+      },
+      {
+        "bucket": "15-30",
+        "filings": 620
+      },
+      {
+        "bucket": "30-40",
+        "filings": 1
+      },
+      {
+        "bucket": "40-100",
+        "filings": 4
+      },
+      {
+        "bucket": "100-1e4",
+        "filings": 18
+      },
+      {
+        "bucket": ">=1e4",
+        "filings": 312
+      }
+    ],
+    "in_15_30": {
+      "ci_high": 0.5984,
+      "ci_low": 0.5397,
+      "k": 620,
+      "n": 1089,
+      "rate": 0.5693,
+      "s6_status": "OK_N_GE_200"
+    },
+    "outside_15_30": {
+      "ci_high": 0.4603,
+      "ci_low": 0.4016,
+      "k": 469,
+      "n": 1089,
+      "rate": 0.4307,
+      "s6_status": "OK_N_GE_200"
+    },
+    "total": 1089
+  },
+  "h3_vintage_drift": {
+    "by_metric": [
+      {
+        "count": 193,
+        "tag": "TotalVolumeOfWaterConsumption"
+      },
+      {
+        "count": 184,
+        "tag": "TotalEnergyConsumedFromRenewableAndNonRenewableSources"
+      },
+      {
+        "count": 129,
+        "tag": "TotalWasteGenerated"
+      },
+      {
+        "count": 119,
+        "tag": "TotalScope1Emissions"
+      },
+      {
+        "count": 102,
+        "tag": "TotalScope2Emissions"
+      }
+    ],
+    "by_severity": {
+      "high": 186,
+      "low": 163,
+      "medium": 378
+    },
+    "pairs": {
+      "ci_high": 0.389,
+      "ci_low": 0.3336,
+      "k": 415,
+      "n": 1150,
+      "rate": 0.3609,
+      "s6_status": "OK_N_GE_200"
+    },
+    "total_shifts": 727
+  },
+  "prereg_tag": "prereg-v1",
+  "run_id": "g2_full_001",
+  "s9_status": "PENDING",
+  "schema_version": "1.0"
+}

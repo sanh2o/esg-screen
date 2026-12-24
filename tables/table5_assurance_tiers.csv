@@ -1,0 +1,6 @@
+assurance_tier,n,with_any_signal,flagged_rate,ci_low,ci_high,comparator,s6_status
+limited,79,67,,,,all_other_tiers,BELOW_N200_COUNTS_ONLY
+mixed,148,131,,,,all_other_tiers,BELOW_N200_COUNTS_ONLY
+none,672,555,0.8259,0.7954,0.8527,all_other_tiers,OK_N_GE_200
+reasonable,325,275,0.8462,0.8029,0.8813,all_other_tiers,OK_N_GE_200
+unknown,21,20,,,,all_other_tiers,BELOW_N200_COUNTS_ONLY

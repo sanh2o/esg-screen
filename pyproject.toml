@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esg-lint"
+version = "0.2.0"
+description = "Zero-LLM deterministic forensic integrity screen and pre-filing XBRL linter for corporate sustainability disclosures (SEBI BRSR, US SEC/EPA, EU CSRD/ESRS)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "lxml>=5.0",
+    "pyarrow>=15.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+esg-lint = "cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["cli", "schema", "capacity", "state_machine", "storage", "xbrl_parser"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

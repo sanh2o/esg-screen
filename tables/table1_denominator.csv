@@ -1,0 +1,9 @@
+stage,count
+fy25_26_attempted,1248
+fy25_26_screened,1245
+fy25_26_no_signal,273
+fy25_26_with_findings,972
+fy24_25_pairs_attempted,1150
+fy24_25_pairs_checked,1150
+fy24_25_pairs_with_drift_gt_5pct,415
+total_findings,7334
