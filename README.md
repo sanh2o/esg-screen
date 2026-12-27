@@ -9,9 +9,15 @@ A **zero-LLM, deterministic forensic integrity screen and pre-filing XBRL linter
 
 > **Core principle:** *"No signal is also a result."* Every finding measures checkable arithmetic, physical-bound, conservation-of-mass, unit-scale, or cross-year comparison consistency inside publicly filed machine-readable XBRL documents. Zero intent attribution, zero company rankings, zero auditor rankings.
 
-## Review v2 · 27 December 2026
+## Review v3 · 90 decisions across 60 filings
 
-[Open the review](https://sanh2o.github.io/esg-screen/#review) · [Method](preregistration/REVIEW_V2.md) · [All rules](site/data/review_v2.csv) · [Reasons](site/data/review_reasons.csv)
+[Revised dashboard](https://sanh2o.github.io/esg-screen/#review) · [Method](preregistration/REVIEW_V3.md) · [Rule counts](site/data/review_v3.csv) · [Reasons](site/data/review_v3_reasons.csv)
+
+Of 18 priority flags, nine reporting conflicts and five inconclusive comparisons remain open. Four flags closed. Of 72 potential disclosure matches, we retained 70 and reopened two with partial explanations. The queue now holds **6,945 open findings across 1,010 filings**, down from 6,947 across 1,011. The targeted review cannot establish a corpus-wide error rate. Source filings and previous results remain unchanged.
+
+## Archived review v2 · 27 December 2026
+
+[Archived counts](site/data/review_v2.json) · [Method](preregistration/REVIEW_V2.md) · [All rules](site/data/review_v2.csv) · [Reasons](site/data/review_reasons.csv)
 
 We reproduced 7,334 flags from the frozen baseline. After unit checks (315) and relevant note matches (72), 6,947 remain open in 1,011 filings. These include 3,062 scale leads, 705 arithmetic differences under the tagged inputs, and 3,180 other checks. Of the 330 original emissions flags, 31 remain after normalization. For 223 of the 299 cleared alerts, this uses the project's BRSR interpretation of MtCO2e as tonnes. The post hoc review revisits flagged rows only. The original preprint, tables, CLI and browser checks reflect the frozen method.
 

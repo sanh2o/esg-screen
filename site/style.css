@@ -436,3 +436,12 @@ footer { padding: 0 1.5rem 2rem; color: var(--muted); font-size: 0.78rem; text-a
  .rv-card {padding-bottom:0}
  .rv-grid {gap:.55rem}
 }
+
+.rv-v3 {display:grid;grid-template-columns:1fr 1fr;gap:1.75rem}
+.rv-v3 p {font-size:.9rem}
+.rv .rv-change {background:var(--accent-soft);border-left:3px solid var(--accent);padding:.6rem .85rem;margin:.7rem 0 1.25rem;max-width:none;font-size:.88rem}
+.rv .rv-open {grid-template-columns:repeat(4,minmax(0,1fr));margin-top:.65rem}
+.rv-open .rv-card:first-child {border-color:#a74436}
+.rv-open .rv-card:first-child strong {color:#943a2d}
+@media(max-width:840px){.rv .rv-open {grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.rv-v3 {grid-template-columns:1fr;gap:.7rem}}
