@@ -1,23 +1,31 @@
 # ESG-Screen & `esg-lint`
 
-**Live Observatory (5 Tabs) & Browser-Local Zero-Upload Linter:** https://sanh2o.github.io/esg-screen/
+**Live Observatory (6 Tabs) & Browser-Local Zero-Upload Linter:** https://sanh2o.github.io/esg-screen/
 **Executive Policy Brief (non-technical summary):** [`docs/POLICY_BRIEF.md`](docs/POLICY_BRIEF.md)
-**Anonymized Serious Cases (`S9 PENDING`):** https://sanh2o.github.io/esg-screen/#cases
+**Baseline examples (`S9 PENDING`):** https://sanh2o.github.io/esg-screen/#cases
 **Methodology & Where We Can Be Wrong:** https://sanh2o.github.io/esg-screen/#methodology
 
 A **zero-LLM, deterministic forensic integrity screen and pre-filing XBRL linter** for corporate sustainability disclosures — starting with India's entire FY2024–26 SEBI BRSR XBRL universe (`n = 2,395` filings screened under frozen pre-registration [`prereg-v1`](preregistration/PREREG_V1.md)).
 
 > **Core principle:** *"No signal is also a result."* Every finding measures checkable arithmetic, physical-bound, conservation-of-mass, unit-scale, or cross-year comparison consistency inside publicly filed machine-readable XBRL documents. Zero intent attribution, zero company rankings, zero auditor rankings.
 
+## Review v2 · 27 December 2026
+
+[Open the review](https://sanh2o.github.io/esg-screen/#review) · [Method](preregistration/REVIEW_V2.md) · [All rules](site/data/review_v2.csv) · [Reasons](site/data/review_reasons.csv)
+
+We reproduced 7,334 flags from the frozen baseline. After unit checks (315) and relevant note matches (72), 6,947 remain open in 1,011 filings. These include 3,062 scale leads, 705 arithmetic differences under the tagged inputs, and 3,180 other checks. Of the 330 original emissions flags, 31 remain after normalization. For 223 of the 299 cleared alerts, this uses the project's BRSR interpretation of MtCO2e as tonnes. The post hoc review revisits flagged rows only. The original preprint, tables, CLI and browser checks reflect the frozen method.
+
+Run `python src/analysis/review_v2.py --root PATH` with the baseline database and cached XML to generate separate audit records. Only aggregate counts are distributed.
+
 ## Headline Findings (`g2_full_001`, Frozen `prereg-v1`)
 
 | Question | Result | Details |
 |---|---|---|
 | **Denominator** | `1,245 / 1,248` (`99.8%`) | `273` (`21.9%`) passed all single-filing checks cleanly (`NO_SIGNAL`); `1,150` matched FY24–25 ↔ FY25–26 pairs checked |
-| **H1 · Assurance tiers** (`S6 n >= 200`) | `reasonable`: **`84.6%`** `[80.3–88.1%]` (`n=325`) vs. `none`: **`82.6%`** `[79.5–85.3%]` (`n=672`) | Overlapping Wilson 95% CIs *(confounded by sequential market-cap mandate; XBRL submission gates miss deterministic math/unit errors across all tiers)* |
+| **H1 · Assurance tiers** (`S6 n >= 200`) | `reasonable`: **`84.6%`** `[80.3–88.1%]` (`n=325`) vs. `none`: **`82.6%`** `[79.5–85.3%]` (`n=672`) | Overlapping Wilson 95% CIs *(observational tiers with different coverage and reporting scope)* |
 | **H1 · Reporting boundary** | `ALT_TURNOVER_DENOMINATOR`: **`27.2%`** (`consolidated`, `n=217`) vs. **`9.7%`** (`standalone`, `n=1,028`) | Nearly **3× higher** in consolidated filings |
 | **H2 · Unit & scale** | `T1-DENOM-SCALE`: **`22.0%`** (`274 / 1,245`, `[19.8–24.4%]`) · Energy PPP/INR outside `[15, 30]`: **`43.1%`** (`469 / 1,089`, `[40.2–46.0%]`) | Includes `312` Energy PPP/INR ratios off by `>= 10^4×` (`Lakhs/Crores` vs `INR`) |
-| **H3 · Silent YoY drift** | **`36.1%`** (`415 / 1,150` pairs, `[33.4–38.9%]`) | `727` metric shifts `> 5%` (`186` shifts `>= 10×`, `<= 0.1×`, or from `0`) |
+| **H3 · Prior-year changes** | **`36.1%`** (`415 / 1,150` pairs, `[33.4–38.9%]`) | `727` metric shifts `> 5%` (`186` shifts `>= 10×`, `<= 0.1×`, or from `0`) |
 | **Validation** | **`210 / 210` TP (`100.0%`), `0 / 210` FP (`0.0%`)** | All 7 deterministic detectors pass `validation/planted_errors.py` |
 
 ## Use `esg-lint` Locally (Zero Uploads)

@@ -1,0 +1,442 @@
+{
+  "baseline": "g2_full_001",
+  "before": {
+    "arithmetic": 705,
+    "context": 387,
+    "filings": 1048,
+    "other": 3180,
+    "scale": 3062,
+    "total": 7334
+  },
+  "changes": {
+    "from_zero": 48,
+    "other": 519,
+    "tenfold": 138,
+    "to_zero": 22
+  },
+  "energy_extreme": 312,
+  "energy_scales": {
+    "5": 66,
+    "6": 115,
+    "7": 69
+  },
+  "follow_up": {
+    "arithmetic": 705,
+    "context": 0,
+    "filings": 1011,
+    "other": 3180,
+    "scale": 3062,
+    "total": 6947
+  },
+  "pairs": 1150,
+  "precise_medians": 31,
+  "reasons": {
+    "adjustment_acknowledged": {
+      "arithmetic": 0,
+      "context": 72,
+      "filings": 46,
+      "other": 0,
+      "scale": 0,
+      "total": 72
+    },
+    "boundary_check": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 13,
+      "other": 31,
+      "scale": 0,
+      "total": 31
+    },
+    "boundary_hint_in_note": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 1,
+      "other": 5,
+      "scale": 0,
+      "total": 5
+    },
+    "change_without_scoped_note": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 340,
+      "other": 588,
+      "scale": 0,
+      "total": 588
+    },
+    "cross_table_scale_fit": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 50,
+      "other": 0,
+      "scale": 80,
+      "total": 80
+    },
+    "disposal_sum": {
+      "arithmetic": 3,
+      "context": 0,
+      "filings": 2,
+      "other": 0,
+      "scale": 0,
+      "total": 3
+    },
+    "emissions_energy": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 19,
+      "other": 31,
+      "scale": 0,
+      "total": 31
+    },
+    "energy_below_minimum": {
+      "arithmetic": 0,
+      "context": 25,
+      "filings": 14,
+      "other": 0,
+      "scale": 0,
+      "total": 25
+    },
+    "factor_in_range": {
+      "arithmetic": 0,
+      "context": 274,
+      "filings": 140,
+      "other": 0,
+      "scale": 0,
+      "total": 274
+    },
+    "identity_check": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 9,
+      "other": 11,
+      "scale": 0,
+      "total": 11
+    },
+    "intensity_scale_fit": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 275,
+      "other": 0,
+      "scale": 787,
+      "total": 787
+    },
+    "intensity_under_tagged_turnover": {
+      "arithmetic": 702,
+      "context": 0,
+      "filings": 199,
+      "other": 0,
+      "scale": 0,
+      "total": 702
+    },
+    "note_denies_change": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 1,
+      "other": 1,
+      "scale": 0,
+      "total": 1
+    },
+    "percentage_convention": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 17,
+      "other": 17,
+      "scale": 0,
+      "total": 17
+    },
+    "period_check": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 3,
+      "other": 3,
+      "scale": 0,
+      "total": 3
+    },
+    "possible_rounding": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 80,
+      "other": 84,
+      "scale": 0,
+      "total": 84
+    },
+    "ppp_factor": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 379,
+      "other": 1403,
+      "scale": 0,
+      "total": 1403
+    },
+    "ppp_scale_fit": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 349,
+      "other": 0,
+      "scale": 2049,
+      "total": 2049
+    },
+    "ppp_spread": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 409,
+      "other": 646,
+      "scale": 0,
+      "total": 646
+    },
+    "same_after_conversion": {
+      "arithmetic": 0,
+      "context": 16,
+      "filings": 16,
+      "other": 0,
+      "scale": 0,
+      "total": 16
+    },
+    "shared_denominator": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 128,
+      "other": 128,
+      "scale": 0,
+      "total": 128
+    },
+    "uniform_scale_fit": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 146,
+      "other": 0,
+      "scale": 146,
+      "total": 146
+    },
+    "waste_balance": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 112,
+      "other": 146,
+      "scale": 0,
+      "total": 146
+    },
+    "water_balance": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 61,
+      "other": 86,
+      "scale": 0,
+      "total": 86
+    }
+  },
+  "rules": {
+    "ENERGY_INTENSITY_MISMATCH": {
+      "arithmetic": 171,
+      "context": 0,
+      "filings": 339,
+      "other": 2,
+      "scale": 166,
+      "total": 339
+    },
+    "GHG_ENERGY_EF_IMPOSSIBLE": {
+      "arithmetic": 0,
+      "context": 299,
+      "filings": 172,
+      "other": 31,
+      "scale": 0,
+      "total": 330
+    },
+    "GHG_INTENSITY_MISMATCH": {
+      "arithmetic": 150,
+      "context": 0,
+      "filings": 312,
+      "other": 5,
+      "scale": 157,
+      "total": 312
+    },
+    "GHG_SCOPE3_INTENSITY_MISMATCH": {
+      "arithmetic": 75,
+      "context": 0,
+      "filings": 248,
+      "other": 14,
+      "scale": 159,
+      "total": 248
+    },
+    "PPP_CROSS_TABLE_DISAGREEMENT": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 442,
+      "other": 646,
+      "scale": 80,
+      "total": 726
+    },
+    "PPP_FACTOR_OUT_OF_RANGE": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 623,
+      "other": 1403,
+      "scale": 2049,
+      "total": 3452
+    },
+    "PURE_UNIT_SCALE_CONTRADICTION": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 17,
+      "other": 17,
+      "scale": 0,
+      "total": 17
+    },
+    "SILENT_RESTATEMENT": {
+      "arithmetic": 0,
+      "context": 88,
+      "filings": 415,
+      "other": 639,
+      "scale": 0,
+      "total": 727
+    },
+    "UNIFORM_TURNOVER_DENOMINATOR_MISMATCH": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 274,
+      "other": 128,
+      "scale": 146,
+      "total": 274
+    },
+    "WASTE_DISPOSED_SUM_MISMATCH": {
+      "arithmetic": 3,
+      "context": 0,
+      "filings": 2,
+      "other": 0,
+      "scale": 0,
+      "total": 3
+    },
+    "WASTE_INTENSITY_MISMATCH": {
+      "arithmetic": 148,
+      "context": 0,
+      "filings": 356,
+      "other": 63,
+      "scale": 145,
+      "total": 356
+    },
+    "WASTE_MASS_BALANCE_VIOLATION": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 112,
+      "other": 146,
+      "scale": 0,
+      "total": 146
+    },
+    "WATER_CONSUMPTION_EXCEEDS_WITHDRAWAL": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 51,
+      "other": 66,
+      "scale": 0,
+      "total": 66
+    },
+    "WATER_DISCHARGE_EXCEEDS_WITHDRAWAL": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 14,
+      "other": 20,
+      "scale": 0,
+      "total": 20
+    },
+    "WATER_INTENSITY_MISMATCH": {
+      "arithmetic": 158,
+      "context": 0,
+      "filings": 318,
+      "other": 0,
+      "scale": 160,
+      "total": 318
+    }
+  },
+  "screened": 1245,
+  "single_after": {
+    "arithmetic": 705,
+    "context": 0,
+    "filings": 936,
+    "other": 2541,
+    "scale": 3062,
+    "total": 6308
+  },
+  "single_before": {
+    "arithmetic": 705,
+    "context": 299,
+    "filings": 972,
+    "other": 2541,
+    "scale": 3062,
+    "total": 6607
+  },
+  "status": {
+    "CONFIRMED_MISMATCH": {
+      "arithmetic": 705,
+      "context": 0,
+      "filings": 200,
+      "other": 0,
+      "scale": 0,
+      "total": 705
+    },
+    "DISCLOSED_RESTATEMENT": {
+      "arithmetic": 0,
+      "context": 72,
+      "filings": 46,
+      "other": 0,
+      "scale": 0,
+      "total": 72
+    },
+    "LIKELY_SCALE_MISMATCH": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 529,
+      "other": 0,
+      "scale": 3062,
+      "total": 3062
+    },
+    "NEEDS_REVIEW": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 757,
+      "other": 2881,
+      "scale": 0,
+      "total": 2881
+    },
+    "PHYSICAL_OUTLIER": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 182,
+      "other": 263,
+      "scale": 0,
+      "total": 263
+    },
+    "POSSIBLE_BOUNDARY_CHANGE": {
+      "arithmetic": 0,
+      "context": 0,
+      "filings": 14,
+      "other": 36,
+      "scale": 0,
+      "total": 36
+    },
+    "UNIT_RECONCILED": {
+      "arithmetic": 0,
+      "context": 315,
+      "filings": 166,
+      "other": 0,
+      "scale": 0,
+      "total": 315
+    }
+  },
+  "unit_summary": {
+    "drift_after_units": 404,
+    "drift_open_filings": 367,
+    "drift_units_differ": 97,
+    "ef_non_gj": 309,
+    "ef_open_filings": 19,
+    "ef_reconciled_mt": 223,
+    "ef_reconciled_other": 76
+  },
+  "version": "review_v2",
+  "without_scale": {
+    "arithmetic": 705,
+    "context": 0,
+    "filings": 845,
+    "other": 3180,
+    "scale": 0,
+    "total": 3885
+  }
+}

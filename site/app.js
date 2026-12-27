@@ -10,7 +10,7 @@ const DETECTOR_VERSIONS = {
   "T1-VINTAGE-DRIFT": "0.1.0"
 };
 
-const VALID_TABS = ["brief", "cases", "methodology", "data", "linter"];
+const VALID_TABS = ["review", "brief", "cases", "methodology", "data", "linter"];
 const LEGACY_DATA_ANCHORS = new Set(["h1", "h2", "h3", "comparators"]);
 
 const NON_FACT_TAGS = new Set([
@@ -86,27 +86,33 @@ function activateTab(tabId, opts) {
 function syncFromHash() {
   const h = (window.location.hash || "").replace(/^#/, "").trim();
   if (!h) {
-    activateTab("brief", { updateHash: false });
+    activateTab("review", { updateHash: false });
   } else if (VALID_TABS.includes(h)) {
     activateTab(h, { updateHash: false });
   } else if (LEGACY_DATA_ANCHORS.has(h)) {
     activateTab("data", { updateHash: false, scrollId: h });
   } else {
-    activateTab("brief", { updateHash: false });
+    activateTab("review", { updateHash: false });
   }
 }
 
 // --- Serious Cases rendering ---
+function reviewLabel(rule) {
+  return rule.replace("SILENT_RESTATEMENT","PRIOR_YEAR_CHANGE")
+    .replace("GHG_ENERGY_EF_IMPOSSIBLE","EMISSIONS_ENERGY_OUTLIER")
+    .replace("WASTE_MASS_BALANCE_VIOLATION","WASTE_BALANCE_CHECK");
+}
 function renderSeriousCases() {
   const grid = document.getElementById("casesGrid");
   const countEl = document.getElementById("caseCountTxt");
   if (!grid || !cachedSummary || !Array.isArray(cachedSummary.serious_cases)) return;
   const cat = document.getElementById("caseCatFilter").value;
   const tier = document.getElementById("caseTierFilter").value;
-  const items = cachedSummary.serious_cases.filter(c =>
+  const examples = cachedSummary.serious_cases.filter(c => c.category !== "ghg_physics");
+  const items = examples.filter(c =>
     (!cat || c.category === cat) && (!tier || c.assurance_tier === tier)
   );
-  countEl.textContent = `Showing ${items.length} of ${cachedSummary.serious_cases.length} anonymized cases`;
+  countEl.textContent = `Showing ${items.length} of ${examples.length} anonymized cases`;
   if (!items.length) {
     grid.innerHTML = `<div class="callout sans">No anonymized cases match the selected filters.</div>`;
     return;
@@ -122,9 +128,9 @@ function renderSeriousCases() {
       </div>
     </div>
     <div class="case-metric">${esc(c.summary_metric)}<span class="case-mag">(${esc(c.magnitude_label)})</span></div>
-    <div class="case-formula mono">${esc(c.detector_id)} · ${esc(c.rule_code)} — ${esc(c.formula_note)}</div>
-    <div class="case-block why"><strong>Why This Is Serious (Gravity)</strong>${esc(c.gravity_why)}</div>
-    <div class="case-block caveat"><strong>How Our Assessment Could Be Wrong (Benign Caveat)</strong>${esc(c.could_be_wrong_if)}</div>
+    <div class="case-formula mono">${esc(c.detector_id)} · ${esc(reviewLabel(c.rule_code))} — ${esc(c.formula_note)}</div>
+    <div class="case-block why"><strong>What to check</strong>${esc(c.gravity_why)}</div>
+    <div class="case-block caveat"><strong>Other explanations</strong>${esc(c.could_be_wrong_if)}</div>
   </article>`).join("");
 }
 
@@ -140,11 +146,11 @@ function renderSummary(d) {
 
   const kpis = alarm ? [
     ["FY25–26 Screened", `${den.fy25_26_screened.toLocaleString()} / ${den.fy25_26_index.toLocaleString()}`, `${((den.fy25_26_screened / den.fy25_26_index) * 100).toFixed(1)}% universe coverage`, ""],
-    ["Completely Clean", pct(alarm.clean.rate), `${alarm.clean.k} filings (NO_SIGNAL)`, "clean"],
-    ["PPP-Only Quirks", pct(alarm.ppp_only_quirks.rate), `${alarm.ppp_only_quirks.k} filings (clerical/ratio only)`, "quirk"],
-    ["Hard Physics / Mass", pct(alarm.hard_physical_mass.rate), `${alarm.hard_physical_mass.k} filings (GHG EF, water/waste)`, "alarm"],
-    ["Any Non-PPP Alarm", pct(alarm.combined_serious_single.rate), `${alarm.combined_serious_single.k} / ${alarm.n_cy} single-filing`, "alarm"],
-    ["Extreme YoY (>=10x)", pct(alarm.yoy_drift_extreme_10x.rate), `${alarm.yoy_drift_extreme_10x.k} / ${alarm.n_pairs} matched pairs`, "alarm"]
+    ["No within-filing flag", pct(alarm.clean.rate), `${alarm.clean.k} filings (NO_SIGNAL)`, "clean"],
+    ["PPP only", pct(alarm.ppp_only_quirks.rate), `${alarm.ppp_only_quirks.k} filings (ratios only)`, "quirk"],
+    ["Original balance flags", pct(alarm.hard_physical_mass.rate), `${alarm.hard_physical_mass.k} filings (GHG EF, water/waste)`, "alarm"],
+    ["Any non-PPP flag", pct(alarm.combined_serious_single.rate), `${alarm.combined_serious_single.k} / ${alarm.n_cy} single-filing`, "alarm"],
+    ["Tenfold or from zero", pct(alarm.yoy_drift_extreme_10x.rate), `${alarm.yoy_drift_extreme_10x.k} / ${alarm.n_pairs} matched pairs`, "alarm"]
   ] : [
     ["FY25–26 Screened", `${den.fy25_26_screened.toLocaleString()} / ${den.fy25_26_index.toLocaleString()}`, `${((den.fy25_26_screened / den.fy25_26_index) * 100).toFixed(1)}% coverage`, ""],
     ["Clean (NO_SIGNAL)", den.fy25_26_no_signal.toLocaleString(), `${((den.fy25_26_no_signal / den.fy25_26_screened) * 100).toFixed(1)}% of screened`, "clean"],
@@ -160,10 +166,10 @@ function renderSummary(d) {
 
   if (alarm) {
     const abRows = [
-      ["Clean (Single-Filing NO_SIGNAL)", "Pass", alarm.clean, "Passed every arithmetic, mass-balance, GHG physics, unit, and denominator check."],
-      ["PPP-Only Ratio Quirks", "Low / Clerical", alarm.ppp_only_quirks, "Only PPP adjustment ratio outside [10, 40] or inconsistent across tables; physical totals otherwise clean."],
+      ["No within-filing flag", "Pass", alarm.clean, "No applicable single-filing rule triggered."],
+      ["PPP only", "Check units", alarm.ppp_only_quirks, "Only PPP adjustment ratio outside [10, 40] or inconsistent across tables; no other single-filing rule triggered."],
       ["Severe Ratio / Denominator Break*", "Medium–High", alarm.severe_ratio_denom, `Includes ${alarm.severe_ratio_denom.sub.uniform_denom} uniform multi-table mismatches (${alarm.severe_ratio_denom.sub.pow10} power-of-10, ${alarm.severe_ratio_denom.sub.alt_denom} alt denominator).`],
-      ["Hard Physical / Mass-Balance Violations*", "High", alarm.hard_physical_mass, `${alarm.hard_physical_mass.sub.ghg_energy_physics} GHG–energy physics impossibilities; ${alarm.hard_physical_mass.sub.water_waste_mass} water/waste mass-balance violations.`],
+      ["Original emissions and balance flags*", "High", alarm.hard_physical_mass, `${alarm.hard_physical_mass.sub.ghg_energy_physics} baseline emissions flags before unit review; ${alarm.hard_physical_mass.sub.water_waste_mass} water/waste balance flags.`],
       ["Combined Non-PPP Single-Filing Alarms", "Substantive", alarm.combined_serious_single, "Any filing with at least one non-PPP single-filing check triggered (clean + PPP-only + combined = 100%)."],
       ["Cross-Year Revision > 5% (Matched Pair)", "Monitor", alarm.yoy_drift_any_5pct, "FY24–25 reported differently in FY25–26 prior-year column vs original FY24–25 filing."],
       ["Material Cross-Year Revision >= 20%", "Medium–High", alarm.yoy_drift_material_20pct, "Prior-year baseline moved by at least one-fifth without structured restatement code."],
@@ -182,12 +188,12 @@ function renderSummary(d) {
     </table>`;
 
     document.getElementById("assuranceSeriousWrap").innerHTML = `<table>
-      <thead><tr><th>Serious Alarm Bucket</th><th>Denominator</th><th>none (Unassured)</th><th>reasonable (Assured)</th></tr></thead>
+      <thead><tr><th>Original screen</th><th>Denominator</th><th>none</th><th>reasonable</th></tr></thead>
       <tbody>${alarm.assurance_serious_compare.map(m => {
         const noneRow = m.rows.find(r => r.assurance_tier === "none");
         const reasRow = m.rows.find(r => r.assurance_tier === "reasonable");
         return `<tr>
-          <td><strong>${esc(m.label)}</strong></td>
+          <td><strong>${esc(m.metric === "hard_physical_mass" ? "Original emissions and balance flags" : m.label)}</strong></td>
           <td class="muted">${esc(m.denom_type)}</td>
           <td class="mono">${esc(ciText(noneRow))}</td>
           <td class="mono">${esc(ciText(reasRow))}</td>
@@ -215,7 +221,7 @@ function renderSummary(d) {
   document.getElementById("h1RuleWrap").innerHTML = `<table>
     <thead><tr><th>Rule / Composite</th><th>none (n=672)</th><th>reasonable (n=325)</th></tr></thead>
     <tbody>${d.h1_per_rule.map(r => `<tr>
-      <td class="mono">${esc(r.rule)}</td>
+      <td class="mono">${esc(reviewLabel(r.rule))}</td>
       <td class="mono">${esc(ciText(r.tiers.none))}</td>
       <td class="mono">${esc(ciText(r.tiers.reasonable))}</td>
     </tr>`).join("")}</tbody>
@@ -281,7 +287,7 @@ function renderSummary(d) {
 
   document.getElementById("allRulesWrap").innerHTML = `<table>
     <thead><tr><th>Detector:Rule</th><th class="num">Findings</th></tr></thead>
-    <tbody>${d.by_rule.map(r => `<tr><td class="mono">${esc(r.rule)}</td><td class="num mono">${r.count.toLocaleString()}</td></tr>`).join("")}</tbody>
+    <tbody>${d.by_rule.map(r => `<tr><td class="mono">${esc(reviewLabel(r.rule))}</td><td class="num mono">${r.count.toLocaleString()}</td></tr>`).join("")}</tbody>
   </table>`;
 
   // Comparators & detector versions
@@ -580,7 +586,7 @@ function renderLintTable() {
   document.getElementById("findingsBody").innerHTML = rows.map(f => `<tr>
     <td><span class="badge sev-${esc(f.severity)}">${esc(f.severity)}</span></td>
     <td class="mono">${esc(f.detector_id)}</td>
-    <td class="mono">${esc(f.rule_code)}</td>
+    <td class="mono">${esc(reviewLabel(f.rule_code))}</td>
     <td class="mono">${esc(f.context_id)}</td>
     <td class="mono">${esc(f.tag)}</td>
     <td class="mono">${fmt(f.reported_value)} vs ${fmt(f.expected_value)}</td>
